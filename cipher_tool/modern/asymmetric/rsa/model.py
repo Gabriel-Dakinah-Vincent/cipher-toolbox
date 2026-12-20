@@ -14,17 +14,20 @@ class RSACipher(BaseCipher):
     Use generate_key_files() and pass a key file to keep a key.
     """
 
-    _shared_keys = None  # Class variable to share keys across encrypt/decrypt
+    _shared_keys = None  # Current pair, shared across encrypt/decrypt
+    _keys_by_size = {}   # Private keys used in this process, by size
 
     def __init__(
         self,
-        key_size: int = 2048,
+        key_size: Optional[int] = None,
         private_key_file: Optional[str] = None,
         public_key_file: Optional[str] = None,
         passphrase: Optional[str] = None,
     ):
         if private_key_file is not None and public_key_file is not None:
             raise ValueError("Give either a private key file or a public key file, not both")
+
+        self._from_file = private_key_file is not None or public_key_file is not None
 
         if private_key_file is not None:
             self.private_key = self._load_private_key(private_key_file, passphrase)
@@ -36,16 +39,20 @@ class RSACipher(BaseCipher):
             self.public_key = self._load_public_key(public_key_file)
             return
 
-        # Use shared keys if they exist, otherwise create new ones
-        if RSACipher._shared_keys is None:
-            RSACipher._shared_keys = {
-                'private': rsa.generate_private_key(
-                    public_exponent=65537,
-                    key_size=key_size
-                )
-            }
-            RSACipher._shared_keys['public'] = RSACipher._shared_keys['private'].public_key()
-        
+        current = RSACipher._shared_keys
+        if current is not None:
+            RSACipher._keys_by_size[current['private'].key_size] = current['private']
+
+        # Reuse the current pair unless a different size was asked for
+        if current is None or (key_size is not None and current['private'].key_size != key_size):
+            size = 2048 if key_size is None else key_size
+            private_key = RSACipher._keys_by_size.get(size) or rsa.generate_private_key(
+                public_exponent=65537,
+                key_size=size
+            )
+            RSACipher._keys_by_size[size] = private_key
+            RSACipher._shared_keys = {'private': private_key, 'public': private_key.public_key()}
+
         self.private_key = RSACipher._shared_keys['private']
         self.public_key = RSACipher._shared_keys['public']
 
@@ -165,8 +172,14 @@ class RSACipher(BaseCipher):
             chunk_count = int.from_bytes(encrypted_data[:4], 'big')
             encrypted_data = encrypted_data[4:]
             
+            # Pick the in-process key that matches the ciphertext's block size
+            private_key = self.private_key
+            if not self._from_file and chunk_count:
+                size = len(encrypted_data) // chunk_count * 8
+                private_key = RSACipher._keys_by_size.get(size, private_key)
+
             # Calculate chunk size
-            chunk_size = self.private_key.key_size // 8
+            chunk_size = private_key.key_size // 8
             chunks = [encrypted_data[i:i + chunk_size] for i in range(0, len(encrypted_data), chunk_size)]
             
             if len(chunks) != chunk_count:
@@ -174,7 +187,7 @@ class RSACipher(BaseCipher):
             
             decrypted_chunks = []
             for chunk in chunks:
-                decrypted_chunk = self.private_key.decrypt(
+                decrypted_chunk = private_key.decrypt(
                     chunk,
                     padding.OAEP(
                         mgf=padding.MGF1(algorithm=hashes.SHA256()),

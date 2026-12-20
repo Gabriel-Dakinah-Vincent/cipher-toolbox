@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -22,6 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Security :: Cryptography",
     "Topic :: Education",
 ]
@@ -43,6 +44,8 @@ Blog = "https://medium.com/@gabriel-dakinah-vincent/building-a-comprehensive-cip
 [project.scripts]
 cipher-tool = "cipher_tool.cli:main"
 cipher-toolbox-mcp = "cipher_tool.mcp_server.server:cli_main"
+# Same server under the package name, which is what `uvx cipher-toolbox` runs
+cipher-toolbox = "cipher_tool.mcp_server.server:cli_main"
 
 [project.optional-dependencies]
 dev = [

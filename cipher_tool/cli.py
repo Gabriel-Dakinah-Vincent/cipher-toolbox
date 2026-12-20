@@ -6,9 +6,11 @@ A command-line interface for the cipher toolbox.
 
 import argparse
 import getpass
+import json
 import os
 import sys
 from cipher_tool import encrypt, decrypt
+from cipher_tool.core.registry import describe_ciphers
 from cipher_tool.modern.asymmetric.rsa.model import RSACipher
 
 PASSPHRASE_ENV = "CIPHER_TOOL_PASSPHRASE"
@@ -65,8 +67,18 @@ def _generate_key(args):
             if _prompt("Repeat passphrase: ") != passphrase:
                 raise ValueError("Passphrases do not match")
     public_key_file = RSACipher.generate_key_files(args.private_key_file, args.key_size, passphrase)
+    if args.json:
+        print(json.dumps({"private_key": args.private_key_file, "public_key": public_key_file}))
+        return
     print(f"Private key: {args.private_key_file}")
     print(f"Public key: {public_key_file}")
+
+
+def _show(args, label, result):
+    if args.json:
+        print(json.dumps({"cipher": args.cipher.lower(), "result": result}))
+    else:
+        print(f"{label}: {result}")
 
 
 def main():
@@ -125,6 +137,14 @@ Examples:
     keygen_parser.add_argument('--passphrase', action='store_true',
                                help=f'Protect the private key; prompts, or reads {PASSPHRASE_ENV}')
 
+    for sub_parser in (encrypt_parser, decrypt_parser):
+        sub_parser.add_argument('--authenticated', action='store_true',
+                                help='AES/ChaCha20: detect tampering and derive the key with scrypt')
+        sub_parser.add_argument('--no-pad', action='store_true',
+                                help='Columnar: keep spaces and add no padding')
+    for sub_parser in (list_parser, encrypt_parser, decrypt_parser, keygen_parser):
+        sub_parser.add_argument('--json', action='store_true', help='Print JSON')
+
     args = parser.parse_args()
     
     if not args.command:
@@ -132,7 +152,10 @@ Examples:
         return
     
     if args.command == 'list':
-        list_ciphers()
+        if args.json:
+            print(json.dumps(describe_ciphers()))
+        else:
+            list_ciphers()
         return
 
     if args.command == 'keygen':
@@ -147,7 +170,9 @@ Examples:
     params = {}
     if args.shift is not None:
         params['shift'] = args.shift
-    if args.key:
+    # An empty key is passed on so it is rejected. AES and ChaCha20 keep
+    # treating it as "no key", which older ciphertexts depend on.
+    if args.key is not None and (args.key or args.cipher.lower() not in ('aes', 'chacha20')):
         params['key'] = args.key
     if args.a is not None:
         params['a'] = args.a
@@ -157,6 +182,10 @@ Examples:
         params['rails'] = args.rails
     if args.key_size is not None:
         params['key_size'] = args.key_size
+    if args.authenticated:
+        params['authenticated'] = True
+    if args.no_pad:
+        params['pad'] = False
     
     private_key_file = args.private_key
     public_key_file = getattr(args, 'public_key', None)
@@ -175,10 +204,10 @@ Examples:
 
         if args.command == 'encrypt':
             result = encrypt(args.cipher, args.text, **params)
-            print(f"Encrypted: {result}")
+            _show(args, "Encrypted", result)
         elif args.command == 'decrypt':
             result = decrypt(args.cipher, args.text, **params)
-            print(f"Decrypted: {result}")
+            _show(args, "Decrypted", result)
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)

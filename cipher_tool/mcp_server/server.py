@@ -58,6 +58,8 @@ def encrypt_text(
     b: Annotated[int | None, Field(description="Offset for affine cipher")] = None,
     rails: Annotated[int | None, Field(description="Number of rails for railfence cipher (≥2)")] = None,
     key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048)")] = None,
+    authenticated: Annotated[bool | None, Field(description="aes or chacha20: tamper-detecting format; requires a key; use the same value to decrypt")] = None,
+    pad: Annotated[bool | None, Field(description="columnar: false keeps spaces and adds no padding; use the same value to decrypt")] = None,
 ) -> str:
     """Encrypt text using any supported cipher. Pass the cipher name and only the parameters relevant to that cipher."""
     params: dict = {}
@@ -73,6 +75,10 @@ def encrypt_text(
         params["rails"] = rails
     if key_size is not None:
         params["key_size"] = key_size
+    if authenticated is not None:
+        params["authenticated"] = authenticated
+    if pad is not None:
+        params["pad"] = pad
     return _encrypt(cipher.lower(), text, **params)
 
 
@@ -86,6 +92,8 @@ def decrypt_text(
     b: Annotated[int | None, Field(description="Offset for affine cipher")] = None,
     rails: Annotated[int | None, Field(description="Number of rails for railfence cipher (≥2)")] = None,
     key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048)")] = None,
+    authenticated: Annotated[bool | None, Field(description="aes or chacha20: tamper-detecting format; requires a key; use the same value to decrypt")] = None,
+    pad: Annotated[bool | None, Field(description="columnar: false keeps spaces and adds no padding; use the same value to decrypt")] = None,
 ) -> str:
     """Decrypt text using any supported cipher. Pass the cipher name and only the parameters relevant to that cipher."""
     params: dict = {}
@@ -101,14 +109,19 @@ def decrypt_text(
         params["rails"] = rails
     if key_size is not None:
         params["key_size"] = key_size
+    if authenticated is not None:
+        params["authenticated"] = authenticated
+    if pad is not None:
+        params["pad"] = pad
     return _decrypt(cipher.lower(), ciphertext, **params)
 
 
 @mcp.tool()
 def rsa_keygen(
     key_size: Annotated[int, Field(description="RSA key size in bits (default 2048)")] = 2048,
+    include_private_key: Annotated[bool, Field(description="Also return the private key, which then becomes part of the conversation")] = False,
 ) -> str:
-    """Generate a fresh RSA key pair. Returns public and private keys in PEM format. Resets the server's RSA state so subsequent encrypt/decrypt calls use this new key pair."""
+    """Generate a fresh RSA key pair. Returns the public key in PEM format, and the private key only if asked. Resets the server's RSA state so subsequent encrypt/decrypt calls use this new key pair."""
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.hazmat.primitives import serialization
     from cipher_tool.modern.asymmetric.rsa.model import RSACipher
@@ -121,23 +134,25 @@ def rsa_keygen(
 
     RSACipher._shared_keys = {"private": private_key, "public": public_key}
 
-    priv_pem = private_key.private_bytes(
-        encoding=serialization.Encoding.PEM,
-        format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption(),
-    ).decode()
-
     pub_pem = public_key.public_bytes(
         encoding=serialization.Encoding.PEM,
         format=serialization.PublicFormat.SubjectPublicKeyInfo,
     ).decode()
 
-    return (
+    output = (
         f"RSA {key_size}-bit key pair generated.\n\n"
         f"=== PUBLIC KEY ===\n{pub_pem}\n"
-        f"=== PRIVATE KEY ===\n{priv_pem}\n"
-        "Save the private key securely. "
-        "The server will use this key pair for encrypt/decrypt until restarted or rsa_keygen is called again."
+    )
+    if include_private_key:
+        priv_pem = private_key.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption(),
+        ).decode()
+        output += f"=== PRIVATE KEY ===\n{priv_pem}\nSave the private key securely.\n"
+    return output + (
+        "The server will use this key pair for encrypt/decrypt until it is restarted, "
+        "rsa_keygen is called again, or a different key_size is requested."
     )
 
 

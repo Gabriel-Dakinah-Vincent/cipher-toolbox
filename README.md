@@ -1,5 +1,7 @@
 # Cipher Toolbox
 
+<!-- mcp-name: io.github.Gabriel-Dakinah-Vincent/cipher-toolbox -->
+
 A comprehensive educational cipher toolbox for encryption and decryption, featuring both classical and modern cryptographic algorithms — now with a built-in **MCP (Model Context Protocol) server** for AI assistant integration.
 
 [![PyPI version](https://badge.fury.io/py/cipher-toolbox.svg)](https://badge.fury.io/py/cipher-toolbox)
@@ -193,6 +195,10 @@ cipher-tool decrypt beaufort "DANZQ" --key "KEY"
 
 ### Classical Transposition Ciphers
 
+Columnar transposition removes spaces and pads with `X` by default, which also
+strips real trailing `X`s. Pass `--no-pad` (Python: `pad=False`) to both
+commands to keep the text exactly.
+
 #### Rail Fence Cipher
 ```bash
 # Encrypt with 3 rails
@@ -224,6 +230,17 @@ cipher-tool encrypt columnar "ATTACK AT DAWN" --key "ZEBRA"
 ```
 
 ### Modern Symmetric Ciphers
+
+For AES and ChaCha20, use `--authenticated` (Python: `authenticated=True`) when
+the data matters. It derives the key with scrypt, uses the whole key and detects
+tampering. Pass it when decrypting too. The default format does neither, and
+without `--key` it uses a public built-in key.
+
+```bash
+cipher-tool encrypt aes "Sensitive data" --key "a long passphrase" --authenticated
+```
+
+Add `--json` to `list`, `encrypt`, `decrypt` or `keygen` for machine-readable output.
 
 #### XOR Cipher
 ```bash
