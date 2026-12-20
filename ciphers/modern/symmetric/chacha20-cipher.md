@@ -74,3 +74,40 @@ Pass the same option when decrypting.
 ## How it works
 
 The default format is the ChaCha20 stream cipher with a random 16-byte nonce. The output is base64 of the nonce followed by the ciphertext. The password is cut or zero-padded to 32 bytes, with no key derivation.
+
+$$
+C = P \oplus S(K, N) \qquad P = C \oplus S(K, N)
+$$
+
+{% hint style="info" %}
+**It reads:** “C is equal to P XOR S of K and N.”
+{% endhint %}
+
+{% tabs %}
+{% tab title="Formula" %}
+| Symbol | Meaning |
+| --- | --- |
+| $$P$$, $$C$$ | Message and ciphertext |
+| $$K$$ | Key, 256 bits |
+| $$N$$ | Random value, new for every message |
+| $$S(K, N)$$ | Key stream, made by 20 rounds of adding, rotating and XOR-ing 32-bit words |
+
+This is the default format. Authenticated mode adds a Poly1305 tag that detects tampering.
+
+More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+The key stream is not practical to work by hand, but you can work out the size of the output.
+
+**Encrypt `Hello World`** (11 bytes). A stream cipher needs no padding:
+
+| Part | Bytes |
+| --- | --- |
+| Random value | 16 |
+| Ciphertext | 11 |
+| **Total** | **27** |
+
+In base64, 27 bytes become 36 characters.
+{% endtab %}
+{% endtabs %}

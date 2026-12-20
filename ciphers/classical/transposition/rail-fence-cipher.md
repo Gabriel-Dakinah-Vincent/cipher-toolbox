@@ -47,6 +47,59 @@ H . . . O . . . R . .
 . . L . . . W . . . D
 ```
 
+$$
+P = 2(rails - 1) \qquad t = i \bmod P \qquad rail(i) = \min(t,\ P - t)
+$$
+
+{% hint style="info" %}
+**It reads:** “P is equal to two times rails minus one.”
+
+**It reads:** “t is equal to i modulo P.”
+
+**It reads:** “The rail of i is equal to the smaller of t and P minus t.”
+{% endhint %}
+
+{% tabs %}
+{% tab title="Formula" %}
+| Symbol | Meaning |
+| --- | --- |
+| $$i$$ | Position of the character, starting at 0 |
+| $$P$$ | Period: how many steps one full zigzag takes |
+| $$t$$ | Where position $$i$$ falls inside the zigzag |
+| $$rail(i)$$ | The row the character goes on, starting at 0 |
+
+More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+**Encrypt `HELLO WORLD` with 3 rails**, so $$P = 4$$.
+
+| $$i$$ | Character | $$t = i \bmod 4$$ | Rail |
+| --- | --- | --- | --- |
+| 0 | H | 0 | 0 |
+| 1 | E | 1 | 1 |
+| 2 | L | 2 | 2 |
+| 3 | L | 3 | 1 |
+| 4 | O | 0 | 0 |
+| 5 | space | 1 | 1 |
+| 6 | W | 2 | 2 |
+| 7 | O | 3 | 1 |
+| 8 | R | 0 | 0 |
+| 9 | L | 1 | 1 |
+| 10 | D | 2 | 2 |
+
+Read each rail from left to right:
+
+| Rail | Characters |
+| --- | --- |
+| 0 | `HOR` |
+| 1 | `EL OL` |
+| 2 | `LWD` |
+
+Joined together, the result is `HOREL OLLWD`.
+{% endtab %}
+{% endtabs %}
+
 ## Security
 
 {% hint style="danger" %}

@@ -74,3 +74,47 @@ Pass the same option when decrypting.
 ## How it works
 
 The default format is AES-256 in CBC mode with PKCS7 padding and a random IV. The output is base64 of the IV followed by the ciphertext. The password is cut or zero-padded to 32 bytes, with no key derivation.
+
+$$
+C_i = E_K(P_i \oplus C_{i-1}) \qquad C_0 = IV
+$$
+
+{% hint style="info" %}
+**It reads:** “C sub i is equal to E, using the key K, of P sub i XOR C sub i minus 1.”
+
+**It reads:** “C sub 0 is equal to the IV.”
+{% endhint %}
+
+{% tabs %}
+{% tab title="Formula" %}
+| Symbol | Meaning |
+| --- | --- |
+| $$P_i$$ | Message block number $$i$$, 16 bytes |
+| $$C_i$$ | Ciphertext block number $$i$$ |
+| $$E_K$$ | AES with key $$K$$: 14 rounds of substituting, moving and mixing bytes |
+| $$IV$$ | Random starting block, new for every message |
+
+This is the default CBC format. Authenticated mode uses AES-GCM, which works differently and also checks for tampering.
+
+More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+AES is not practical to work by hand, but you can work out the size of its output.
+
+**Encrypt `Hello World`** (11 bytes). PKCS7 padding adds $$n$$ bytes, each with the value $$n$$:
+
+$$
+n = 16 - (11 \bmod 16) = 5
+$$
+
+| Part | Bytes |
+| --- | --- |
+| IV | 16 |
+| Message | 11 |
+| Padding | 5 |
+| **Total** | **32** |
+
+In base64, 32 bytes become 44 characters.
+{% endtab %}
+{% endtabs %}

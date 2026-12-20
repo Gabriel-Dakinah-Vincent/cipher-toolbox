@@ -45,9 +45,13 @@ $$
 E(x) = (x + shift) \bmod 26
 $$
 
+{% hint style="info" %}
+**It reads:** “E of x is equal to x plus shift, modulo 26.”
+{% endhint %}
+
 {% tabs %}
 {% tab title="Formula" %}
-This is a function. Once you have chosen `shift`, every input letter gives exactly one output letter. Read it as "E of x equals x plus shift, modulo 26".
+This is a function. Once you have chosen `shift`, every input letter gives exactly one output letter.
 
 | Symbol | Meaning |
 | --- | --- |
@@ -56,7 +60,7 @@ This is a function. Once you have chosen `shift`, every input letter gives exact
 | $$\bmod 26$$ | The remainder after dividing by 26, which wraps Z back to A |
 | $$E(x)$$ | Output: the number of the encrypted letter |
 
-Decryption is the inverse function, which moves the same number of places back:
+Decryption is the inverse function, which moves the same number of places back. It reads “D of y is equal to y minus shift, modulo 26.”
 
 $$
 D(y) = (y - shift) \bmod 26

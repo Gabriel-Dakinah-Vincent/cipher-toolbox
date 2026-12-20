@@ -44,6 +44,45 @@ print(decrypt("autokey", ciphertext, key="KEY"))  # HELLO
 
 The key stream is the keyword followed by the plaintext letters, so it never simply repeats. With the key `KEY` and the message `HELLO`, the key stream is `KEYHE`.
 
+$$
+E(x_i) = (x_i + k_i) \bmod 26 \qquad k_i = \begin{cases} w_i & i < m \\ x_{i - m} & i \geq m \end{cases}
+$$
+
+{% hint style="info" %}
+**It reads:** “E of x sub i is equal to x sub i plus k sub i, modulo 26.”
+
+**It reads:** “k sub i is equal to the keyword letter w sub i while i is less than m, and after that to the message letter m places back.”
+{% endhint %}
+
+{% tabs %}
+{% tab title="Formula" %}
+| Symbol | Meaning |
+| --- | --- |
+| $$x_i$$ | Number of the message letter at position $$i$$ |
+| $$k_i$$ | Number of the key stream letter at position $$i$$ |
+| $$w_i$$ | Number of the keyword letter at position $$i$$ |
+| $$m$$ | Length of the keyword |
+
+More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+**Encrypt `HELLO` with the key `KEY`**, so $$m = 3$$. The key stream is `KEYHE`.
+
+| $$i$$ | Letter | $$x_i$$ | Key stream | $$k_i$$ | $$(x_i + k_i) \bmod 26$$ | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | H | 7 | K | 10 | 17 | R |
+| 1 | E | 4 | E | 4 | 8 | I |
+| 2 | L | 11 | Y | 24 | 9 | J |
+| 3 | L | 11 | H | 7 | 18 | S |
+| 4 | O | 14 | E | 4 | 18 | S |
+
+The result is `RIJSS`.
+
+**Decrypting:** each recovered letter extends the key stream. For the fourth letter, S is 18 and the first recovered letter H is 7, so $$(18 - 7) \bmod 26 = 11$$, which is L.
+{% endtab %}
+{% endtabs %}
+
 ## Security
 
 {% hint style="danger" %}

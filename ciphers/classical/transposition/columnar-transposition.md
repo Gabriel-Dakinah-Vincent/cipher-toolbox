@@ -60,6 +60,53 @@ The text is laid out in rows as wide as the keyword. Columns are read in the alp
 
 By default, spaces are removed and the last row is padded with `X`. Decryption strips trailing `X`s, **including real ones**.
 
+$$
+row(i) = \lfloor i / w \rfloor \qquad column(i) = i \bmod w
+$$
+
+{% hint style="info" %}
+**It reads:** “The row of i is equal to i divided by w, rounded down.”
+
+**It reads:** “The column of i is equal to i modulo w.”
+{% endhint %}
+
+{% tabs %}
+{% tab title="Formula" %}
+| Symbol | Meaning |
+| --- | --- |
+| $$i$$ | Position of the character, starting at 0 |
+| $$w$$ | Width of the grid: the length of the keyword |
+| $$\lfloor \ \rfloor$$ | Round down to a whole number |
+
+The cipher is a **permutation**: every character is kept and only its place changes.
+
+More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+**Encrypt `HELLO WORLD` with the key `KEY`**, so $$w = 3$$. Spaces are removed and two `X`s fill the last row.
+
+| K | E | Y |
+| --- | --- | --- |
+| H | E | L |
+| L | O | W |
+| O | R | L |
+| D | X | X |
+
+For example, position 7 is in row $$\lfloor 7 / 3 \rfloor = 2$$ and column $$7 \bmod 3 = 1$$, which holds R.
+
+Read the columns in the alphabetical order of the key letters:
+
+| Order | Column | Characters |
+| --- | --- | --- |
+| 1 | E | `EORX` |
+| 2 | K | `HLOD` |
+| 3 | Y | `LWLX` |
+
+The result is `EORXHLODLWLX`.
+{% endtab %}
+{% endtabs %}
+
 ## Security
 
 {% hint style="danger" %}

@@ -44,7 +44,42 @@ $$
 E(x) = (a x + b) \bmod 26 \qquad D(y) = a^{-1}(y - b) \bmod 26
 $$
 
+{% hint style="info" %}
+**It reads:** “E of x is equal to a times x plus b, modulo 26.”
+
+**It reads:** “D of y is equal to the inverse of a, times y minus b, modulo 26.”
+{% endhint %}
+
 `a` must have an inverse modulo 26, otherwise two letters would encrypt to the same one. Other values raise `ValueError`.
+
+{% tabs %}
+{% tab title="Formula" %}
+| Symbol | Meaning |
+| --- | --- |
+| $$x$$, $$y$$ | A letter's number before and after encryption |
+| $$a$$ | Multiplier. It must be coprime to 26: $$\gcd(a, 26) = 1$$ |
+| $$b$$ | Shift |
+| $$a^{-1}$$ | Modular inverse: the number with $$a \cdot a^{-1} \bmod 26 = 1$$ |
+
+More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+**Encrypt `HELLO` with a = 5 and b = 8**
+
+| Letter | $$x$$ | $$5x + 8$$ | $$\bmod 26$$ | Result |
+| --- | --- | --- | --- | --- |
+| H | 7 | 43 | 17 | R |
+| E | 4 | 28 | 2 | C |
+| L | 11 | 63 | 11 | L |
+| L | 11 | 63 | 11 | L |
+| O | 14 | 78 | 0 | A |
+
+The result is `RCLLA`.
+
+**Decrypt `R`:** the inverse of 5 is 21, because $$5 \cdot 21 = 105$$ and $$105 \bmod 26 = 1$$. R is 17, so $$21 \cdot (17 - 8) = 189$$ and $$189 \bmod 26 = 7$$, which is H.
+{% endtab %}
+{% endtabs %}
 
 ## Security
 
