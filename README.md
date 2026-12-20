@@ -38,6 +38,12 @@ print(encrypt("caesar", "HELLO WORLD", shift=3))  # KHOOR ZRUOG
 {% endtab %}
 {% endtabs %}
 
+## Learn
+
+* [Break a Caesar cipher](guides/break-a-caesar-cipher.md) in a few lines of Python
+* [Crack a Vigenère cipher](guides/crack-vigenere.md) with frequency analysis
+* Stuck? See [Troubleshooting and FAQ](help/troubleshooting.md)
+
 ## Ciphers
 
 | Family | Ciphers |

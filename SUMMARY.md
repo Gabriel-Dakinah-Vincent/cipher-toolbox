@@ -8,6 +8,13 @@
 * [Installation](getting-started/installation.md)
 * [Quick start](getting-started/quick-start.md)
 
+## Guides
+
+* [Choose a cipher](guides/choose-a-cipher.md)
+* [Break a Caesar cipher](guides/break-a-caesar-cipher.md)
+* [Crack a Vigenère cipher](guides/crack-vigenere.md)
+* [Use it with an AI assistant](guides/use-with-an-ai-assistant.md)
+
 ## Ciphers
 
 * [Classical](ciphers/classical/README.md)
@@ -36,6 +43,10 @@
 * [CLI reference](reference/cli-reference.md)
 * [Python API](reference/python-api.md)
 * [MCP server](reference/mcp-server.md)
+
+## Help
+
+* [Troubleshooting and FAQ](help/troubleshooting.md)
 
 ## Project
 
