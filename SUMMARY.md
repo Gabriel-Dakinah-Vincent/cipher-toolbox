@@ -6,6 +6,7 @@
 
 * [CLI reference](reference/cli-reference.md)
 * [Python API](reference/python-api.md)
+* [MCP server](reference/mcp-server.md)
 * [Ciphers and parameters](reference/ciphers-and-parameters.md)
 
 ## Project

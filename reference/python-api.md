@@ -34,6 +34,34 @@ print(plaintext)   # HELLO WORLD
 * For `aes`, `chacha20`, and `rsa`, ciphertext can vary per run.
   * This is expected due to random nonces, IVs, and padding.
 
+{% hint style="info" %}
+Items marked **0.1.10** are on the `main` branch but not yet on PyPI. To use them now, install from source: `pip install "git+https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox.git"`
+{% endhint %}
+
+### Options added in 0.1.10
+
+{% code title="Authenticated mode, exact columnar, RSA key files (0.1.10)" %}
+```python
+from cipher_tool import encrypt, decrypt
+from cipher_tool.modern.asymmetric.rsa.model import RSACipher
+
+# AES or ChaCha20: detects tampering, needs a key
+token = encrypt("aes", "secret", key="a long passphrase", authenticated=True)
+print(decrypt("aes", token, key="a long passphrase", authenticated=True))
+
+# Columnar: keep spaces and add no padding
+ciphertext = encrypt("columnar", "HELLO WORLD", key="KEY", pad=False)
+print(decrypt("columnar", ciphertext, key="KEY", pad=False))
+
+# RSA: create a key pair once (existing files are never overwritten)
+RSACipher.generate_key_files("python_key.pem")
+ciphertext = encrypt("rsa", "HELLO", public_key_file="python_key.pem.pub")
+print(decrypt("rsa", ciphertext, private_key_file="python_key.pem"))
+```
+{% endcode %}
+
+`RSACipher` and `generate_key_files` also accept a `passphrase`.
+
 ### Error handling
 
 {% code title="Error handling" %}

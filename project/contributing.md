@@ -65,7 +65,7 @@ Install the package in editable mode with development dependencies.
 
 {% code title="Install dev dependencies" %}
 ```bash
-python -m pip install -e .[dev]
+python -m pip install -e ".[all]"
 ```
 {% endcode %}
 {% endstep %}
@@ -103,7 +103,7 @@ Report bugs for the Cipher Toolbox CLI and Python API using GitHub issues.
 
 Please do not report vulnerabilities in public issues. Use the [Security Policy](security.md).
 
-This follows coordinated vulnerability disclosure best practices.\nIt aligns with ISO/IEC 29147 (disclosure) and ISO/IEC 30111 (handling).
+This follows coordinated vulnerability disclosure best practices. It aligns with ISO/IEC 29147 (disclosure) and ISO/IEC 30111 (handling).
 
 #### Suggesting features
 

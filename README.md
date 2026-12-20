@@ -9,6 +9,10 @@ A practical cipher toolbox for learning encryption and decryption.
 
 [![PyPI](https://img.shields.io/pypi/v/cipher-toolbox)](https://pypi.org/project/cipher-toolbox/) [![Python versions](https://img.shields.io/pypi/pyversions/cipher-toolbox)](https://pypi.org/project/cipher-toolbox/) [![Downloads](https://img.shields.io/pypi/dm/cipher-toolbox)](https://pypi.org/project/cipher-toolbox/) [![License](https://img.shields.io/pypi/l/cipher-toolbox)](https://opensource.org/licenses/MIT) [![CI](https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox/workflows/CI/badge.svg)](https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox/actions) [![Open issues](https://img.shields.io/github/issues/Gabriel-Dakinah-Vincent/cipher-toolbox)](https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox/issues) [![Last commit](https://img.shields.io/github/last-commit/Gabriel-Dakinah-Vincent/cipher-toolbox)](https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox/commits/main)
 
+{% hint style="info" %}
+Items marked **0.1.10** are on the `main` branch but not yet on PyPI. To use them now, install from source: `pip install "git+https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox.git"`
+{% endhint %}
+
 ### Quick start
 
 {% tabs %}
@@ -60,7 +64,7 @@ pip install cipher-toolbox
 pip install --upgrade cipher-toolbox
 
 # Install a specific version
-pip install "cipher-toolbox==0.1.3"
+pip install "cipher-toolbox==0.1.9"
 
 # Reinstall (useful for broken environments)
 pip install --force-reinstall cipher-toolbox
@@ -73,10 +77,10 @@ pip uninstall cipher-toolbox
 {% code title="Version pinning (examples)" %}
 ```bash
 # Exact pin (most reproducible)
-pip install "cipher-toolbox==0.1.3"
+pip install "cipher-toolbox==0.1.9"
 
 # Compatible range (allows bugfix updates, blocks majors)
-pip install "cipher-toolbox>=0.1.3,<2"
+pip install "cipher-toolbox>=0.1.9,<2"
 ```
 {% endcode %}
 
@@ -124,6 +128,7 @@ If `pip index versions` fails, upgrade pip: `python -m pip install -U pip`. If `
 
 * A CLI: `cipher-tool`.
 * A small Python API: `encrypt()` and `decrypt()`.
+* An optional [MCP server](reference/mcp-server.md) for AI assistants.
 * Classical ciphers for learning and test vectors.
 * A few modern primitives for demos.
 
@@ -147,4 +152,4 @@ See [Security Policy](project/security.md) for reporting.
 
 ### License
 
-MIT licensed. See [LICENSE](https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox/blob/main/LICENSE/README.md).
+MIT licensed. See [LICENSE](https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox/blob/main/LICENSE).

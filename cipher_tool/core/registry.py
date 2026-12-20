@@ -1,3 +1,4 @@
+import inspect
 from typing import Dict, Type
 from cipher_tool.core.base import BaseCipher
 
@@ -40,3 +41,20 @@ CIPHER_REGISTRY: Dict[str, Type[BaseCipher]] = {
     # Modern asymmetric ciphers
     "rsa": RSACipher,
 }
+
+
+def describe_ciphers() -> list:
+    """Name, family, description and parameters of each cipher, read from the code."""
+    described = []
+    for name, cls in CIPHER_REGISTRY.items():
+        parameters = [
+            {"name": parameter.name, "default": parameter.default}
+            for parameter in inspect.signature(cls).parameters.values()
+        ]
+        described.append({
+            "name": name,
+            "family": "/".join(cls.__module__.split(".")[1:-2]),
+            "description": inspect.getdoc(cls).splitlines()[0],
+            "parameters": parameters,
+        })
+    return described
