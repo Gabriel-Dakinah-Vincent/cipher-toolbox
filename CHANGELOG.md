@@ -11,12 +11,13 @@
 - `RSACipher` accepts `private_key_file`, `public_key_file` and `passphrase`.
 
 ### Fixed
+- Corrected the contributing guide, install commands for zsh, and claims about test coverage and RSA key strength.
 - The README lists the MCP server's 5 tools instead of 26 that did not exist.
 - RSA honours a `key_size` requested after the first key in a process.
 - `--key ""` on the CLI is rejected for keyed classical and XOR ciphers instead of using the default key.
 - Autokey no longer crashes or fails to round-trip on text with spaces or punctuation.
 - Classical ciphers pass non-ASCII letters through instead of corrupting them.
-- An empty key raises `ValueError` for Vigenere, Beaufort, Autokey, Columnar and XOR.
+- An empty key raises `ValueError` for Vigenère, Beaufort, Autokey, Columnar and XOR.
 - The wheel no longer installs a top-level `tests` package.
 - Corrected example outputs in the README and tool names in the MCP prompts and docs.
 

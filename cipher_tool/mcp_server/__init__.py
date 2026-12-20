@@ -4,7 +4,7 @@ cipher_tool.mcp_server
 Optional MCP server for Cipher Toolbox.
 
 Only usable when the [mcp] extra is installed:
-    pip install cipher-toolbox[mcp]
+    pip install "cipher-toolbox[mcp]"
 """
 
 try:
@@ -13,7 +13,7 @@ except ImportError as _exc:
     raise ImportError(
         "The cipher-toolbox MCP server requires the 'mcp' optional extra.\n"
         "Install it with:\n\n"
-        "    pip install cipher-toolbox[mcp]\n"
+        "    pip install \"cipher-toolbox[mcp]\"\n"
     ) from _exc
 
 from cipher_tool.mcp_server.server import mcp, cli_main  # noqa: E402
