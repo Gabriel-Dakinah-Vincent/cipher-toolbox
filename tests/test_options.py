@@ -67,6 +67,25 @@ def test_rsa_keygen_discards_earlier_keys(new_size):
     assert decrypt("rsa", encrypt("rsa", "new")) == "new"
 
 
+def test_mcp_limits_rsa_key_size():
+    pytest.importorskip("fastmcp")
+    from cipher_tool.mcp_server.server import rsa_keygen, encrypt_text, decrypt_text
+
+    for call in (lambda: rsa_keygen(8192),
+                 lambda: encrypt_text("rsa", "x", key_size=8192),
+                 lambda: decrypt_text("rsa", "x", key_size=8192)):
+        with pytest.raises(ValueError, match="4096 or less"):
+            call()
+
+
+def test_mcp_help_describes_the_options():
+    pytest.importorskip("fastmcp")
+    from cipher_tool.mcp_server import server
+
+    for text in (server.mcp.instructions, server.list_ciphers(), server.resource_parameters()):
+        assert "authenticated" in text and "pad" in text
+
+
 def test_descriptions_cover_every_cipher():
     described = describe_ciphers()
     assert [cipher["name"] for cipher in described] == list(CIPHER_REGISTRY)

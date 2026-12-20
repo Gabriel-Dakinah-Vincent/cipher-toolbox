@@ -11,6 +11,14 @@ from cipher_tool import encrypt as _encrypt, decrypt as _decrypt
 
 GITBOOK_BASE = "https://eadmiral.gitbook.io/cipher-toolbox"
 
+# Key generation time grows steeply with size, so the server limits it
+MAX_KEY_SIZE = 4096
+
+
+def _check_key_size(key_size) -> None:
+    if key_size is not None and key_size > MAX_KEY_SIZE:
+        raise ValueError(f"key_size must be {MAX_KEY_SIZE} or less on the MCP server")
+
 SUPPORTED_CIPHERS = [
     "caesar", "atbash", "affine",
     "vigenere", "beaufort", "autokey",
@@ -37,9 +45,13 @@ mcp = FastMCP(
         "  caesar    → shift (int)           atbash   → (none)\n"
         "  affine    → a (int), b (int)      vigenere → key (str)\n"
         "  beaufort  → key (str)             autokey  → key (str)\n"
-        "  railfence → rails (int)           columnar → key (str)\n"
+        "  railfence → rails (int)           columnar → key (str), pad (bool, default true)\n"
         "  xor       → key (str)             aes      → key (str, optional)\n"
-        "  chacha20  → key (str, optional)   rsa      → key_size (int, default 2048)\n\n"
+        "  chacha20  → key (str, optional)   rsa      → key_size (int, default 2048, at most 4096)\n\n"
+        "OPTIONS\n"
+        "  aes, chacha20: authenticated=true detects tampering and requires a key.\n"
+        "    Prefer it when the data matters. Use the same value to decrypt.\n"
+        "  columnar: pad=false keeps spaces and adds no X padding.\n\n"
         "⚠️  Classical ciphers are NOT secure — educational use only."
     ),
 )
@@ -57,11 +69,12 @@ def encrypt_text(
     a: Annotated[int | None, Field(description="Multiplier for affine cipher (must be coprime to 26)")] = None,
     b: Annotated[int | None, Field(description="Offset for affine cipher")] = None,
     rails: Annotated[int | None, Field(description="Number of rails for railfence cipher (≥2)")] = None,
-    key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048)")] = None,
+    key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048, at most 4096)")] = None,
     authenticated: Annotated[bool | None, Field(description="aes or chacha20: tamper-detecting format; requires a key; use the same value to decrypt")] = None,
     pad: Annotated[bool | None, Field(description="columnar: false keeps spaces and adds no padding; use the same value to decrypt")] = None,
 ) -> str:
     """Encrypt text using any supported cipher. Pass the cipher name and only the parameters relevant to that cipher."""
+    _check_key_size(key_size)
     params: dict = {}
     if shift is not None:
         params["shift"] = shift
@@ -91,11 +104,12 @@ def decrypt_text(
     a: Annotated[int | None, Field(description="Multiplier for affine cipher (must be coprime to 26)")] = None,
     b: Annotated[int | None, Field(description="Offset for affine cipher")] = None,
     rails: Annotated[int | None, Field(description="Number of rails for railfence cipher (≥2)")] = None,
-    key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048)")] = None,
+    key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048, at most 4096)")] = None,
     authenticated: Annotated[bool | None, Field(description="aes or chacha20: tamper-detecting format; requires a key; use the same value to decrypt")] = None,
     pad: Annotated[bool | None, Field(description="columnar: false keeps spaces and adds no padding; use the same value to decrypt")] = None,
 ) -> str:
     """Decrypt text using any supported cipher. Pass the cipher name and only the parameters relevant to that cipher."""
+    _check_key_size(key_size)
     params: dict = {}
     if shift is not None:
         params["shift"] = shift
@@ -118,7 +132,7 @@ def decrypt_text(
 
 @mcp.tool()
 def rsa_keygen(
-    key_size: Annotated[int, Field(description="RSA key size in bits (default 2048)")] = 2048,
+    key_size: Annotated[int, Field(description="RSA key size in bits (default 2048, at most 4096)")] = 2048,
     include_private_key: Annotated[bool, Field(description="Also return the private key, which then becomes part of the conversation")] = False,
 ) -> str:
     """Generate a fresh RSA key pair. Returns the public key in PEM format, and the private key only if asked. Resets the server's RSA state so subsequent encrypt/decrypt calls use this new key pair."""
@@ -126,6 +140,7 @@ def rsa_keygen(
     from cryptography.hazmat.primitives import serialization
     from cipher_tool.modern.asymmetric.rsa.model import RSACipher
 
+    _check_key_size(key_size)
     private_key = rsa.generate_private_key(
         public_exponent=65537,
         key_size=key_size,
@@ -172,11 +187,11 @@ def list_ciphers() -> str:
         "  autokey     key: str                 → text (case preserved)\n\n"
         "Classical / Transposition\n"
         "  railfence   rails: int               → text\n"
-        "  columnar    key: str                 → text\n\n"
+        "  columnar    key: str, pad: bool      → text\n\n"
         "Modern / Symmetric\n"
         "  xor         key: str                 → hex string\n"
-        "  aes         key: str (optional)      → base64\n"
-        "  chacha20    key: str (optional)      → base64\n\n"
+        "  aes         key: str (optional), authenticated: bool → base64\n"
+        "  chacha20    key: str (optional), authenticated: bool → base64\n\n"
         "Modern / Asymmetric\n"
         "  rsa         key_size: int (default 2048) → base64\n"
     )
@@ -281,7 +296,8 @@ CIPHER_DOCS = {
         "# Columnar Transposition\n\n"
         "**Family:** Classical / Transposition\n\n"
         "Arranges text in a grid and reads columns in keyword-sorted order.\n\n"
-        "## Parameters\n- `key` (str): Keyword that determines column order\n\n"
+        "## Parameters\n- `key` (str): Keyword that determines column order\n"
+        "- `pad` (bool, default true): false keeps spaces and adds no X padding, so text round-trips exactly\n\n"
         "## Example\n```python\nencrypt('columnar', 'HELLO WORLD', key='KEY')\ndecrypt('columnar', ct, key='KEY')\n```\n\n"
         "## Security\n- Key space: k! (factorial of key length)\n- Vulnerable to anagramming attacks\n- Educational use only\n"
     ),
@@ -297,7 +313,8 @@ CIPHER_DOCS = {
         "# AES (Advanced Encryption Standard)\n\n"
         "**Family:** Modern / Symmetric\n\n"
         "256-bit block cipher using CBC mode with PKCS7 padding. Output is base64 (IV + ciphertext).\n\n"
-        "## Parameters\n- `key` (str, optional): Password padded/truncated to 32 bytes. Uses default if omitted.\n\n"
+        "## Parameters\n- `key` (str, optional): Password padded/truncated to 32 bytes. Uses a public default if omitted.\n"
+        "- `authenticated` (bool): AES-256-GCM with a scrypt-derived key; detects tampering and requires `key`\n\n"
         "## Example\n```python\nencrypt('aes', 'HELLO WORLD')              # base64 string\nencrypt('aes', 'HELLO WORLD', key='mykey')  # base64 string\n```\n\n"
         "## Security\n- Key space: 2^256\n- Cryptographically secure when used properly\n"
     ),
@@ -305,7 +322,8 @@ CIPHER_DOCS = {
         "# ChaCha20\n\n"
         "**Family:** Modern / Symmetric\n\n"
         "Stream cipher alternative to AES. Output is base64 (nonce + ciphertext).\n\n"
-        "## Parameters\n- `key` (str, optional): Password padded/truncated to 32 bytes. Uses default if omitted.\n\n"
+        "## Parameters\n- `key` (str, optional): Password padded/truncated to 32 bytes. Uses a public default if omitted.\n"
+        "- `authenticated` (bool): ChaCha20-Poly1305 with a scrypt-derived key; detects tampering and requires `key`\n\n"
         "## Example\n```python\nencrypt('chacha20', 'HELLO WORLD')              # base64 string\nencrypt('chacha20', 'HELLO WORLD', key='mykey')  # base64 string\n```\n\n"
         "## Security\n- Key space: 2^256\n- Cryptographically secure, fast in software\n- Modern alternative to AES\n"
     ),
@@ -317,6 +335,8 @@ CIPHER_DOCS = {
         "## Example\n```python\nencrypt('rsa', 'HELLO')                    # base64 string\nencrypt('rsa', 'HELLO', key_size=4096)     # base64 string\n```\n\n"
         "## Security\n- Key space: 2^2048+\n- Cryptographically secure with >=2048-bit keys\n"
         "- Note: Key pair is generated per server session\n"
+        "- `key_size` is at most 4096 on the MCP server\n"
+        "- Key files are available in the CLI and Python API, not through this server\n"
     ),
 }
 
@@ -457,7 +477,7 @@ def resource_security() -> str:
         "| chacha20   | 2^256           | Secure                      |\n"
         "| rsa        | 2^2048+         | Secure (use ≥2048-bit key)  |\n\n"
         "## What This Library Does NOT Provide\n\n"
-        "- Authenticated encryption (no AEAD modes)\n"
+        "- Authenticated encryption by default (pass authenticated=true for aes or chacha20)\n"
         "- Secure key management or storage\n"
         "- Protection against side-channel attacks\n"
         "- Production-grade cryptographic guarantees\n"
@@ -478,10 +498,10 @@ def resource_parameters() -> str:
         "| beaufort  | key: str                | text            |\n"
         "| autokey   | key: str                | text            |\n"
         "| railfence | rails: int              | text            |\n"
-        "| columnar  | key: str                | text            |\n"
+        "| columnar  | key: str, pad: bool     | text            |\n"
         "| xor       | key: str                | hex string      |\n"
-        "| aes       | key: str (optional)     | base64          |\n"
-        "| chacha20  | key: str (optional)     | base64          |\n"
+        "| aes       | key: str (optional), authenticated: bool | base64 |\n"
+        "| chacha20  | key: str (optional), authenticated: bool | base64 |\n"
         "| rsa       | key_size: int (def 2048)| base64          |\n"
     )
 
