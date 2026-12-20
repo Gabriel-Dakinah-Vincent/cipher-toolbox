@@ -11,6 +11,7 @@
 - `RSACipher` accepts `private_key_file`, `public_key_file` and `passphrase`.
 
 ### Fixed
+- The README lists the MCP server's 5 tools instead of 26 that did not exist.
 - RSA honours a `key_size` requested after the first key in a process.
 - `--key ""` on the CLI is rejected for keyed classical and XOR ciphers instead of using the default key.
 - Autokey no longer crashes or fails to round-trip on text with spaces or punctuation.
