@@ -56,6 +56,12 @@ class RSACipher(BaseCipher):
         self.private_key = RSACipher._shared_keys['private']
         self.public_key = RSACipher._shared_keys['public']
 
+    @classmethod
+    def replace_shared_key(cls, private_key) -> None:
+        """Make private_key the in-process key and discard all earlier ones."""
+        cls._keys_by_size = {private_key.key_size: private_key}
+        cls._shared_keys = {'private': private_key, 'public': private_key.public_key()}
+
     @staticmethod
     def generate_key_files(
         private_key_file: str,

@@ -54,6 +54,19 @@ def test_rsa_honours_a_later_key_size():
     assert decrypt("rsa", large) == "b"
 
 
+@pytest.mark.parametrize("new_size", [2048, 3072])
+def test_rsa_keygen_discards_earlier_keys(new_size):
+    pytest.importorskip("fastmcp")
+    from cipher_tool.mcp_server.server import rsa_keygen
+
+    old = encrypt("rsa", "old", key_size=2048)
+    encrypt("rsa", "old", key_size=3072)
+    rsa_keygen(new_size)
+    with pytest.raises(ValueError, match="Decryption failed"):
+        decrypt("rsa", old)
+    assert decrypt("rsa", encrypt("rsa", "new")) == "new"
+
+
 def test_descriptions_cover_every_cipher():
     described = describe_ciphers()
     assert [cipher["name"] for cipher in described] == list(CIPHER_REGISTRY)

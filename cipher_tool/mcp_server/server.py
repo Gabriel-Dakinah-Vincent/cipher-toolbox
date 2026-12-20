@@ -132,7 +132,7 @@ def rsa_keygen(
     )
     public_key = private_key.public_key()
 
-    RSACipher._shared_keys = {"private": private_key, "public": public_key}
+    RSACipher.replace_shared_key(private_key)
 
     pub_pem = public_key.public_bytes(
         encoding=serialization.Encoding.PEM,
