@@ -640,65 +640,31 @@ If Claude responds with `KHOOR ZRUOG`, everything is working!
 
 The MCP server exposes **three types of primitives**:
 
-#### Primitive 1 — Tools (26 total)
+#### Primitive 1 — Tools (5 total)
 
-Tools are functions Claude can call directly. Every cipher has an encrypt and decrypt tool.
+Tools are functions Claude can call directly. `encrypt` and `decrypt` cover all 12 ciphers: the cipher name is an argument.
 
-**Classical / Substitution (6 tools)**
-
-| Tool | What it does | Parameters |
-|------|-------------|------------|
-| `caesar_encrypt` | Encrypt with Caesar cipher | `text`, `shift` |
-| `caesar_decrypt` | Decrypt with Caesar cipher | `ciphertext`, `shift` |
-| `atbash_encrypt` | Encrypt with Atbash cipher | `text` |
-| `atbash_decrypt` | Decrypt with Atbash cipher | `ciphertext` |
-| `affine_encrypt` | Encrypt with Affine cipher | `text`, `a`, `b` |
-| `affine_decrypt` | Decrypt with Affine cipher | `ciphertext`, `a`, `b` |
-
-**Classical / Polyalphabetic (6 tools)**
-
-| Tool | What it does | Parameters |
-|------|-------------|------------|
-| `vigenere_encrypt` | Encrypt with Vigenère cipher | `text`, `key` |
-| `vigenere_decrypt` | Decrypt with Vigenère cipher | `ciphertext`, `key` |
-| `beaufort_encrypt` | Encrypt with Beaufort cipher | `text`, `key` |
-| `beaufort_decrypt` | Decrypt with Beaufort cipher | `ciphertext`, `key` |
-| `autokey_encrypt` | Encrypt with Autokey cipher | `text`, `key` |
-| `autokey_decrypt` | Decrypt with Autokey cipher | `ciphertext`, `key` |
-
-**Classical / Transposition (4 tools)**
-
-| Tool | What it does | Parameters |
-|------|-------------|------------|
-| `railfence_encrypt` | Encrypt with Rail Fence cipher | `text`, `rails` |
-| `railfence_decrypt` | Decrypt with Rail Fence cipher | `ciphertext`, `rails` |
-| `columnar_encrypt` | Encrypt with Columnar Transposition | `text`, `key` |
-| `columnar_decrypt` | Decrypt with Columnar Transposition | `ciphertext`, `key` |
-
-**Modern / Symmetric (6 tools)**
-
-| Tool | What it does | Parameters | Output |
-|------|-------------|------------|--------|
-| `xor_encrypt` | Encrypt with XOR | `text`, `key` | hex string |
-| `xor_decrypt` | Decrypt with XOR | `ciphertext`, `key` | plain text |
-| `aes_encrypt` | Encrypt with AES-256 | `text`, `key` (optional) | base64 |
-| `aes_decrypt` | Decrypt with AES-256 | `ciphertext`, `key` (optional) | plain text |
-| `chacha20_encrypt` | Encrypt with ChaCha20 | `text`, `key` (optional) | base64 |
-| `chacha20_decrypt` | Decrypt with ChaCha20 | `ciphertext`, `key` (optional) | plain text |
-
-**Modern / Asymmetric (2 tools)**
-
-| Tool | What it does | Parameters | Output |
-|------|-------------|------------|--------|
-| `rsa_encrypt` | Encrypt with RSA | `text`, `key_size` (default 2048) | base64 |
-| `rsa_decrypt` | Decrypt with RSA | `ciphertext`, `key_size` (default 2048) | plain text |
-
-**Utility (2 tools)**
-
-| Tool | What it does | Parameters |
-|------|-------------|------------|
+| Tool | What it does | Arguments |
+|------|-------------|-----------|
+| `encrypt` | Encrypt text with any cipher | `cipher`, `text`, cipher parameters |
+| `decrypt` | Decrypt text with any cipher | `cipher`, `ciphertext`, cipher parameters |
+| `rsa_keygen` | Make a new RSA key pair for the session | `key_size` (default 2048, at most 4096), `include_private_key` (default false) |
 | `list_ciphers` | List all supported ciphers with parameters | (none) |
-| `fetch_docs` | Fetch documentation for a topic | `topic` (default: "overview") |
+| `fetch_docs` | Link to the documentation for a topic | `topic` (default: "overview") |
+
+**Cipher parameters for `encrypt` and `decrypt`**
+
+| Cipher | Parameters | Ciphertext |
+|--------|------------|------------|
+| `caesar` | `shift` | text |
+| `atbash` | (none) | text |
+| `affine` | `a`, `b` | text |
+| `vigenere`, `beaufort`, `autokey` | `key` | text |
+| `railfence` | `rails` | text |
+| `columnar` | `key`, `pad` (optional) | text |
+| `xor` | `key` | hex string |
+| `aes`, `chacha20` | `key` (optional), `authenticated` (optional, requires `key`) | base64 |
+| `rsa` | `key_size` (optional, at most 4096) | base64 |
 
 #### Primitive 2 — Resources (6 total)
 
@@ -984,7 +950,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed instructions on adding new c
 ## 📊 Project Stats
 
 - **12 Cipher Implementations**: Classical and modern algorithms
-- **MCP Server**: 26 tools, 6 resources, 8 prompts for AI assistant integration
+- **MCP Server**: 5 tools, 6 resources, 8 prompts for AI assistant integration
 - **100% Test Coverage**: All ciphers and MCP primitives thoroughly tested
 - **Cross-Platform**: Works on Windows, macOS, and Linux
 - **Python 3.9+**: Modern Python support
