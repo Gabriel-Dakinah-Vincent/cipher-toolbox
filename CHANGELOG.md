@@ -20,6 +20,8 @@
 - Corrected example outputs in the README and tool names in the MCP prompts and docs.
 
 ### Changed
+- The MCP server limits RSA `key_size` to 4096 bits.
+- The MCP built-in help describes the authenticated, `pad` and key file options.
 - The MCP `rsa_keygen` tool returns the private key only with `include_private_key=true`.
 - Releases publish with PyPI Trusted Publishing.
 - The MCP HTTP transport listens on `127.0.0.1` by default. Pass `--host` to accept remote connections.
