@@ -1,5 +1,7 @@
 # Cipher Toolbox
 
+<!-- mcp-name: io.github.Gabriel-Dakinah-Vincent/cipher-toolbox -->
+
 A comprehensive educational cipher toolbox for encryption and decryption, featuring both classical and modern cryptographic algorithms — now with a built-in **MCP (Model Context Protocol) server** for AI assistant integration.
 
 [![PyPI version](https://badge.fury.io/py/cipher-toolbox.svg)](https://badge.fury.io/py/cipher-toolbox)
@@ -155,10 +157,10 @@ cipher-tool encrypt affine "CRYPTOGRAPHY" --a 7 --b 3
 ```bash
 # Encrypt with keyword
 cipher-tool encrypt vigenere "HELLO WORLD" --key "SECRET"
-# Output: ZINCS KCVNH
+# Output: ZINCS PGVNU
 
 # Decrypt with same keyword
-cipher-tool decrypt vigenere "ZINCS KCVNH" --key "SECRET"
+cipher-tool decrypt vigenere "ZINCS PGVNU" --key "SECRET"
 # Output: HELLO WORLD
 
 # Longer messages
@@ -193,6 +195,10 @@ cipher-tool decrypt beaufort "DANZQ" --key "KEY"
 
 ### Classical Transposition Ciphers
 
+Columnar transposition removes spaces and pads with `X` by default, which also
+strips real trailing `X`s. Pass `--no-pad` (Python: `pad=False`) to both
+commands to keep the text exactly.
+
 #### Rail Fence Cipher
 ```bash
 # Encrypt with 3 rails
@@ -205,18 +211,19 @@ cipher-tool decrypt railfence "HOREL OLLWD" --rails 3
 
 # Different rail counts
 cipher-tool encrypt railfence "WE ARE DISCOVERED FLEE AT ONCE" --rails 4
-# Output: WECRLTEERDSOEEFEAOCAIVDEN
+# Output: W VFTEEDOE LA E RICRDE OCASEEN
 ```
 
 #### Columnar Transposition
 ```bash
 # Encrypt with keyword
 cipher-tool encrypt columnar "HELLO WORLD" --key "KEY"
-# Output: EHLOLWLORD
+# Output: EORXHLODLWLX
 
 # Decrypt with same keyword
-cipher-tool decrypt columnar "EHLOLWLORD" --key "KEY"
-# Output: HELLOWORLDX (padded with X)
+cipher-tool decrypt columnar "EORXHLODLWLX" --key "KEY"
+# Spaces are removed and the X padding is stripped
+# Output: HELLOWORLD
 
 # Longer messages
 cipher-tool encrypt columnar "ATTACK AT DAWN" --key "ZEBRA"
@@ -224,14 +231,25 @@ cipher-tool encrypt columnar "ATTACK AT DAWN" --key "ZEBRA"
 
 ### Modern Symmetric Ciphers
 
+For AES and ChaCha20, use `--authenticated` (Python: `authenticated=True`) when
+the data matters. It derives the key with scrypt, uses the whole key and detects
+tampering. Pass it when decrypting too. The default format does neither, and
+without `--key` it uses a public built-in key.
+
+```bash
+cipher-tool encrypt aes "Sensitive data" --key "a long passphrase" --authenticated
+```
+
+Add `--json` to `list`, `encrypt`, `decrypt` or `keygen` for machine-readable output.
+
 #### XOR Cipher
 ```bash
 # Encrypt (returns hex)
 cipher-tool encrypt xor "HELLO" --key "SECRET"
-# Output: 1b0a001a1c
+# Output: 1b000f1e0a
 
 # Decrypt from hex
-cipher-tool decrypt xor "1b0a001a1c" --key "SECRET"
+cipher-tool decrypt xor "1b000f1e0a" --key "SECRET"
 # Output: HELLO
 
 # Longer messages
@@ -242,10 +260,10 @@ cipher-tool encrypt xor "This is a secret message" --key "PASSWORD"
 ```bash
 # Encrypt (returns base64)
 cipher-tool encrypt aes "Hello World" --key "mypassword"
-# Output: base64-encoded-string
+# Prints base64 text that differs on every run
 
-# Decrypt from base64
-cipher-tool decrypt aes "base64-string" --key "mypassword"
+# Decrypt: replace <ciphertext> with the text printed above
+cipher-tool decrypt aes "<ciphertext>" --key "mypassword"
 # Output: Hello World
 
 # Secure messages
@@ -256,10 +274,10 @@ cipher-tool encrypt aes "Sensitive data here" --key "supersecretkey123"
 ```bash
 # Encrypt (returns base64)
 cipher-tool encrypt chacha20 "Hello World" --key "mypassword"
-# Output: base64-encoded-string
+# Prints base64 text that differs on every run
 
-# Decrypt from base64
-cipher-tool decrypt chacha20 "base64-string" --key "mypassword"
+# Decrypt: replace <ciphertext> with the text printed above
+cipher-tool decrypt chacha20 "<ciphertext>" --key "mypassword"
 # Output: Hello World
 ```
 
@@ -269,11 +287,21 @@ cipher-tool decrypt chacha20 "base64-string" --key "mypassword"
 ```bash
 # Encrypt with default 2048-bit key
 cipher-tool encrypt rsa "HELLO"
-# Output: base64-encoded-string
+# Prints base64 text
 
-# Decrypt (uses same key pair)
-cipher-tool decrypt rsa "base64-string"
-# Output: HELLO
+# Without a key file, each run creates a new key pair, so this cannot be
+# decrypted later. To decrypt, create a key pair once and reuse it:
+cipher-tool keygen rsa_key.pem
+cipher-tool encrypt rsa "HELLO" --public-key rsa_key.pem.pub
+# Replace <ciphertext> with the text printed above
+cipher-tool decrypt rsa "<ciphertext>" --private-key rsa_key.pem
+
+# Protect the private key with a passphrase (you are prompted for it,
+# or set CIPHER_TOOL_PASSPHRASE)
+cipher-tool keygen protected_key.pem --passphrase
+
+# The private key is readable only by you (not enforced on Windows).
+# Existing key files are never overwritten. Do not commit private keys.
 
 # Different key sizes
 cipher-tool encrypt rsa "TEST" --key-size 1024
@@ -309,7 +337,7 @@ print(result)  # RCLLA
 
 # Polyalphabetic ciphers
 result = encrypt("vigenere", "HELLO WORLD", key="SECRET")
-print(result)  # ZINCS KCVNH
+print(result)  # ZINCS PGVNU
 
 result = encrypt("autokey", "HELLO", key="KEY")
 print(result)  # RIJSS
@@ -319,7 +347,7 @@ result = encrypt("railfence", "HELLO WORLD", rails=3)
 print(result)  # HOREL OLLWD
 
 result = encrypt("columnar", "HELLO WORLD", key="KEY")
-print(result)  # EHLOLWLORD
+print(result)  # EORXHLODLWLX
 ```
 
 ### Modern Ciphers Examples
@@ -329,7 +357,7 @@ from cipher_tool import encrypt, decrypt
 
 # Symmetric ciphers
 result = encrypt("xor", "HELLO", key="SECRET")
-print(result)  # 1b0a001a1c (hex)
+print(result)  # 1b000f1e0a (hex)
 
 result = encrypt("aes", "Hello World", key="mypassword")
 print(result)  # base64-encoded string
@@ -371,7 +399,7 @@ key = "SECRET"
 
 # Encrypt all messages
 encrypted = [encrypt("vigenere", msg, key=key) for msg in messages]
-print(encrypted)  # ['ZINCS', 'KCVNH', 'KBDPEV', 'MCRQFCZ']
+print(encrypted)  # ['ZINCS', 'OSTCH', 'UMRYIK', 'LSQCFHP']
 
 # Decrypt all messages
 decrypted = [decrypt("vigenere", msg, key=key) for msg in encrypted]
@@ -839,7 +867,10 @@ cipher-toolbox-mcp --transport stdio
 #### HTTP mode (for web-based MCP clients)
 
 ```bash
-cipher-toolbox-mcp --transport http --host 0.0.0.0 --port 8000
+cipher-toolbox-mcp --transport http --port 8000
+
+# Listens on 127.0.0.1 by default. To accept remote connections, pass
+# --host 0.0.0.0, but note that the server has no authentication.
 ```
 
 #### As a Python module

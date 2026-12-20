@@ -24,7 +24,7 @@ mcp = FastMCP(
     instructions=(
         "Cipher Toolbox MCP Server — educational cryptography toolkit.\n\n"
         "THREE MCP PRIMITIVES\n"
-        "  Tools     — encrypt_text / decrypt_text for all 12 ciphers + 2 utility helpers\n"
+        "  Tools     — encrypt / decrypt for all 12 ciphers + 2 utility helpers\n"
         "  Resources — docs:// URIs with offline reference material\n"
         "  Prompts   — guided templates for common cryptography workflows\n\n"
         "CIPHER CATALOGUE\n"
@@ -58,6 +58,8 @@ def encrypt_text(
     b: Annotated[int | None, Field(description="Offset for affine cipher")] = None,
     rails: Annotated[int | None, Field(description="Number of rails for railfence cipher (≥2)")] = None,
     key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048)")] = None,
+    authenticated: Annotated[bool | None, Field(description="aes or chacha20: tamper-detecting format; requires a key; use the same value to decrypt")] = None,
+    pad: Annotated[bool | None, Field(description="columnar: false keeps spaces and adds no padding; use the same value to decrypt")] = None,
 ) -> str:
     """Encrypt text using any supported cipher. Pass the cipher name and only the parameters relevant to that cipher."""
     params: dict = {}
@@ -73,6 +75,10 @@ def encrypt_text(
         params["rails"] = rails
     if key_size is not None:
         params["key_size"] = key_size
+    if authenticated is not None:
+        params["authenticated"] = authenticated
+    if pad is not None:
+        params["pad"] = pad
     return _encrypt(cipher.lower(), text, **params)
 
 
@@ -86,6 +92,8 @@ def decrypt_text(
     b: Annotated[int | None, Field(description="Offset for affine cipher")] = None,
     rails: Annotated[int | None, Field(description="Number of rails for railfence cipher (≥2)")] = None,
     key_size: Annotated[int | None, Field(description="RSA key size in bits (default 2048)")] = None,
+    authenticated: Annotated[bool | None, Field(description="aes or chacha20: tamper-detecting format; requires a key; use the same value to decrypt")] = None,
+    pad: Annotated[bool | None, Field(description="columnar: false keeps spaces and adds no padding; use the same value to decrypt")] = None,
 ) -> str:
     """Decrypt text using any supported cipher. Pass the cipher name and only the parameters relevant to that cipher."""
     params: dict = {}
@@ -101,14 +109,19 @@ def decrypt_text(
         params["rails"] = rails
     if key_size is not None:
         params["key_size"] = key_size
+    if authenticated is not None:
+        params["authenticated"] = authenticated
+    if pad is not None:
+        params["pad"] = pad
     return _decrypt(cipher.lower(), ciphertext, **params)
 
 
 @mcp.tool()
 def rsa_keygen(
     key_size: Annotated[int, Field(description="RSA key size in bits (default 2048)")] = 2048,
+    include_private_key: Annotated[bool, Field(description="Also return the private key, which then becomes part of the conversation")] = False,
 ) -> str:
-    """Generate a fresh RSA key pair. Returns public and private keys in PEM format. Resets the server's RSA state so subsequent encrypt/decrypt calls use this new key pair."""
+    """Generate a fresh RSA key pair. Returns the public key in PEM format, and the private key only if asked. Resets the server's RSA state so subsequent encrypt/decrypt calls use this new key pair."""
     from cryptography.hazmat.primitives.asymmetric import rsa
     from cryptography.hazmat.primitives import serialization
     from cipher_tool.modern.asymmetric.rsa.model import RSACipher
@@ -119,25 +132,27 @@ def rsa_keygen(
     )
     public_key = private_key.public_key()
 
-    RSACipher._shared_keys = {"private": private_key, "public": public_key}
-
-    priv_pem = private_key.private_bytes(
-        encoding=serialization.Encoding.PEM,
-        format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption(),
-    ).decode()
+    RSACipher.replace_shared_key(private_key)
 
     pub_pem = public_key.public_bytes(
         encoding=serialization.Encoding.PEM,
         format=serialization.PublicFormat.SubjectPublicKeyInfo,
     ).decode()
 
-    return (
+    output = (
         f"RSA {key_size}-bit key pair generated.\n\n"
         f"=== PUBLIC KEY ===\n{pub_pem}\n"
-        f"=== PRIVATE KEY ===\n{priv_pem}\n"
-        "Save the private key securely. "
-        "The server will use this key pair for encrypt/decrypt until restarted or rsa_keygen is called again."
+    )
+    if include_private_key:
+        priv_pem = private_key.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption(),
+        ).decode()
+        output += f"=== PRIVATE KEY ===\n{priv_pem}\nSave the private key securely.\n"
+    return output + (
+        "The server will use this key pair for encrypt/decrypt until it is restarted, "
+        "rsa_keygen is called again, or a different key_size is requested."
     )
 
 
@@ -148,13 +163,13 @@ def list_ciphers() -> str:
         "Cipher Toolbox — Supported Ciphers\n"
         "===================================\n\n"
         "Classical / Substitution\n"
-        "  caesar      shift: int              → uppercase text\n"
-        "  atbash      (none)                  → uppercase text\n"
-        "  affine      a: int, b: int          → uppercase text\n\n"
+        "  caesar      shift: int              → text (case preserved)\n"
+        "  atbash      (none)                  → text (case preserved)\n"
+        "  affine      a: int, b: int          → text (case preserved)\n\n"
         "Classical / Polyalphabetic\n"
-        "  vigenere    key: str                 → uppercase text\n"
-        "  beaufort    key: str                 → uppercase text\n"
-        "  autokey     key: str                 → uppercase text\n\n"
+        "  vigenere    key: str                 → text (case preserved)\n"
+        "  beaufort    key: str                 → text (case preserved)\n"
+        "  autokey     key: str                 → text (case preserved)\n\n"
         "Classical / Transposition\n"
         "  railfence   rails: int               → text\n"
         "  columnar    key: str                 → text\n\n"
@@ -355,7 +370,7 @@ def resource_installation() -> str:
         '{\n'
         '  "mcpServers": {\n'
         '    "cipher-toolbox": {\n'
-        '      "command": "cipher-mcp",\n'
+        '      "command": "cipher-toolbox-mcp",\n'
         '      "args": ["--transport", "stdio"]\n'
         '    }\n'
         '  }\n'
@@ -410,7 +425,7 @@ def resource_modern() -> str:
         "```python\nencrypt('xor', 'HELLO', key='SECRET')\n```\n\n"
         "### AES (Advanced Encryption Standard)\n"
         "256-bit symmetric encryption. Output is base64. "
-        "A random key is generated if none is provided.\n"
+        "If no key is given, a built-in public default is used, which gives no secrecy.\n"
         "```python\nencrypt('aes', 'HELLO WORLD')\n```\n\n"
         "### ChaCha20\n"
         "Stream cipher alternative to AES. Output is base64.\n"
@@ -428,7 +443,7 @@ def resource_security() -> str:
     return (
         "# Security Considerations\n\n"
         "| Cipher     | Key Space       | Known Weakness              |\n"
-        "|------------|-----------------|-----------------------------||\n"
+        "|------------|-----------------|-----------------------------|\n"
         "| caesar     | 25              | Trivial brute-force         |\n"
         "| atbash     | 1               | Fixed mapping               |\n"
         "| affine     | 312             | Small key space             |\n"
@@ -456,12 +471,12 @@ def resource_parameters() -> str:
         "# Cipher Parameters Reference\n\n"
         "| Cipher    | Parameters              | Output Format   |\n"
         "|-----------|-------------------------|-----------------|\n"
-        "| caesar    | shift: int              | uppercase text  |\n"
-        "| atbash    | (none)                  | uppercase text  |\n"
-        "| affine    | a: int, b: int          | uppercase text  |\n"
-        "| vigenere  | key: str                | uppercase text  |\n"
-        "| beaufort  | key: str                | uppercase text  |\n"
-        "| autokey   | key: str                | uppercase text  |\n"
+        "| caesar    | shift: int              | text            |\n"
+        "| atbash    | (none)                  | text            |\n"
+        "| affine    | a: int, b: int          | text            |\n"
+        "| vigenere  | key: str                | text            |\n"
+        "| beaufort  | key: str                | text            |\n"
+        "| autokey   | key: str                | text            |\n"
         "| railfence | rails: int              | text            |\n"
         "| columnar  | key: str                | text            |\n"
         "| xor       | key: str                | hex string      |\n"
@@ -485,10 +500,10 @@ def prompt_encrypt_message(
         f"Plaintext: `{plaintext}`\n"
         f"Key / Parameters: `{key_or_params or '(defaults)'}`\n\n"
         "Steps:\n"
-        f"1. Call the `encrypt_text` tool with cipher='{cipher}' and the given parameters.\n"
+        f"1. Call the `encrypt` tool with cipher='{cipher}' and the given parameters.\n"
         "2. Show the resulting ciphertext.\n"
         "3. Explain how the cipher transformed the plaintext.\n"
-        f"4. Call `decrypt_text` on the ciphertext to verify round-trip recovery.\n"
+        f"4. Call `decrypt` on the ciphertext to verify round-trip recovery.\n"
         "5. Confirm the original plaintext is recovered."
     ))]
 
@@ -503,7 +518,7 @@ def prompt_decrypt_message(
         f"Ciphertext: `{ciphertext}`\n"
         f"Key / Parameters: `{key_or_params or '(defaults)'}`\n\n"
         "Steps:\n"
-        f"1. Call the `decrypt_text` tool with cipher='{cipher}' and the given parameters.\n"
+        f"1. Call the `decrypt` tool with cipher='{cipher}' and the given parameters.\n"
         "2. Show the recovered plaintext.\n"
         "3. Explain how the decryption algorithm reverses the encryption."
     ))]
@@ -533,8 +548,8 @@ def prompt_compare_ciphers(
         f"Compare **{cipher_a}** and **{cipher_b}** using the sample text "
         f"`{sample_text}`.\n\n"
         "Steps:\n"
-        f"1. Encrypt the sample with `encrypt_text` using cipher='{cipher_a}' (use sensible defaults).\n"
-        f"2. Encrypt the sample with `encrypt_text` using cipher='{cipher_b}' (use sensible defaults).\n"
+        f"1. Encrypt the sample with `encrypt` using cipher='{cipher_a}' (use sensible defaults).\n"
+        f"2. Encrypt the sample with `encrypt` using cipher='{cipher_b}' (use sensible defaults).\n"
         "3. Show both ciphertexts side by side.\n"
         "4. Build a comparison table covering: key type, key space, speed, "
         "security level, and best use case.\n"
@@ -548,7 +563,7 @@ def prompt_brute_force_caesar(ciphertext: str) -> list[Message]:
     return [Message(role="user", content=(
         f"Brute-force the following Caesar ciphertext: `{ciphertext}`\n\n"
         "Steps:\n"
-        "1. For each shift from 1 to 25, call `decrypt_text` with cipher='caesar' and that shift.\n"
+        "1. For each shift from 1 to 25, call `decrypt` with cipher='caesar' and that shift.\n"
         "2. Display all 25 results in a numbered list.\n"
         "3. Identify which shift produces readable English.\n"
         "4. Explain why Caesar cipher is vulnerable to brute-force attacks."
@@ -580,10 +595,10 @@ def prompt_encrypt_and_store_workflow(
         f"Cipher: **{cipher}**\n"
         f"Key: `{key or '(auto-generate)'}`\n\n"
         "Steps:\n"
-        f"1. Call `encrypt_text` with cipher='{cipher}' to encrypt the plaintext.\n"
+        f"1. Call `encrypt` with cipher='{cipher}' to encrypt the plaintext.\n"
         "2. Show the ciphertext and explain its format (hex / base64).\n"
         "3. Explain how to securely store the ciphertext and the key separately.\n"
-        f"4. Call `decrypt_text` with cipher='{cipher}' to recover the plaintext.\n"
+        f"4. Call `decrypt` with cipher='{cipher}' to recover the plaintext.\n"
         "5. Confirm round-trip success.\n"
         "6. Provide key management best practices (rotation, storage, access control)."
     ))]
@@ -600,7 +615,7 @@ def prompt_cipher_quiz(
         "Rules:\n"
         "1. Ask exactly 5 questions, one at a time.\n"
         "2. Wait for the user's answer before proceeding.\n"
-        "3. Use the `encrypt_text` and `decrypt_text` tools to "
+        "3. Use the `encrypt` and `decrypt` tools to "
         "validate answers where applicable.\n"
         "4. After all 5 questions, show the final score out of 5.\n"
         "5. Provide brief explanations for any incorrect answers."
@@ -612,7 +627,7 @@ def prompt_cipher_quiz(
 # 
 
 def cli_main() -> None:
-    """Console-script entry point registered as `cipher-mcp`."""
+    """Console-script entry point registered as `cipher-toolbox-mcp`."""
     parser = argparse.ArgumentParser(
         prog="cipher-toolbox-mcp",
         description="Cipher Toolbox MCP Server — Tools, Resources, and Prompts.",
@@ -621,7 +636,10 @@ def cli_main() -> None:
         "--transport", choices=["stdio", "http"], default="stdio",
         help="Transport mode (default: stdio)",
     )
-    parser.add_argument("--host", default="0.0.0.0")
+    parser.add_argument(
+        "--host", default="127.0.0.1",
+        help="HTTP bind address (default: 127.0.0.1). The server has no authentication.",
+    )
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
 

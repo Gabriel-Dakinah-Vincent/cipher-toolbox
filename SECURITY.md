@@ -21,7 +21,7 @@ Instead, report it responsibly by following the steps below.
 
 ### How to Report
 
-- Send a detailed report via **private communication** to the project maintainer
+- Use GitHub's private vulnerability reporting: open the repository's **Security** tab and choose **Report a vulnerability**
 - Include:
   - A clear description of the vulnerability
   - Steps to reproduce (if applicable)

@@ -277,7 +277,7 @@ def test_roundtrip_rsa():
 @skip_no_mcp
 def test_rsa_keygen_and_roundtrip():
     from cipher_tool.mcp_server.server import rsa_keygen, encrypt_text, decrypt_text
-    result = rsa_keygen(2048)
+    result = rsa_keygen(2048, include_private_key=True)
     assert "PUBLIC KEY" in result
     assert "PRIVATE KEY" in result
     ct = encrypt_text("rsa", "HELLO")

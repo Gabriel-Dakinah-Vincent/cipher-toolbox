@@ -16,7 +16,7 @@ class AffineCipher(BaseCipher):
     def encrypt(self, text: str) -> str:
         result = []
         for char in text:
-            if char.isalpha():
+            if self._is_letter(char):
                 base = ord('A') if char.isupper() else ord('a')
                 x = ord(char) - base
                 encrypted = (self.a * x + self.b) % 26
@@ -28,7 +28,7 @@ class AffineCipher(BaseCipher):
     def decrypt(self, text: str) -> str:
         result = []
         for char in text:
-            if char.isalpha():
+            if self._is_letter(char):
                 base = ord('A') if char.isupper() else ord('a')
                 y = ord(char) - base
                 decrypted = (self.a_inv * (y - self.b)) % 26
