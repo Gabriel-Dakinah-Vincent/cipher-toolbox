@@ -45,6 +45,45 @@ $$
 E(x) = (x + shift) \bmod 26
 $$
 
+{% tabs %}
+{% tab title="Formula" %}
+This is a function. Once you have chosen `shift`, every input letter gives exactly one output letter. Read it as "E of x equals x plus shift, modulo 26".
+
+| Symbol | Meaning |
+| --- | --- |
+| $$x$$ | Input: the letter's number, from A = 0 to Z = 25 |
+| $$shift$$ | How many places to move |
+| $$\bmod 26$$ | The remainder after dividing by 26, which wraps Z back to A |
+| $$E(x)$$ | Output: the number of the encrypted letter |
+
+Decryption is the inverse function, which moves the same number of places back:
+
+$$
+D(y) = (y - shift) \bmod 26
+$$
+
+New to functions? Read [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Solution" %}
+**Encrypt `HELLO` with a shift of 3**
+
+| Letter | $$x$$ | $$x + 3$$ | $$(x + 3) \bmod 26$$ | Result |
+| --- | --- | --- | --- | --- |
+| H | 7 | 10 | 10 | K |
+| E | 4 | 7 | 7 | H |
+| L | 11 | 14 | 14 | O |
+| L | 11 | 14 | 14 | O |
+| O | 14 | 17 | 17 | R |
+
+The result is `KHOOR`.
+
+**Wrapping past Z:** Z is 25, and $$(25 + 3) \bmod 26 = 2$$, which is C.
+
+**Decrypting:** K is 10, and $$(10 - 3) \bmod 26 = 7$$, which is H. C is 2, and $$(2 - 3) \bmod 26 = 25$$, which is Z.
+{% endtab %}
+{% endtabs %}
+
 ## Security
 
 {% hint style="danger" %}

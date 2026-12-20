@@ -11,6 +11,7 @@
 ## Guides
 
 * [Choose a cipher](guides/choose-a-cipher.md)
+* [The maths behind ciphers](guides/the-maths-behind-ciphers.md)
 * [Break a Caesar cipher](guides/break-a-caesar-cipher.md)
 * [Crack a Vigenère cipher](guides/crack-vigenere.md)
 * [Use it with an AI assistant](guides/use-with-an-ai-assistant.md)
