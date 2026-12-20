@@ -8,7 +8,7 @@ Thank you for your interest in contributing to Cipher Toolbox! This document pro
 2. Clone your fork: `git clone https://github.com/yourusername/cipher-toolbox.git`
 3. Create a virtual environment: `python -m venv venv`
 4. Activate it: `venv\Scripts\activate` (Windows) or `source venv/bin/activate` (Unix)
-5. Install dependencies: `pip install -e .[dev]`
+5. Install dependencies: `pip install -e ".[dev]"`
 
 ## Development Setup
 
@@ -46,7 +46,7 @@ pytest tests/ --cov=cipher_tool
 
 2. Implement your cipher:
    ```python
-   # cipher_tool/classical/substitution/myccipher/model.py
+   # cipher_tool/classical/substitution/mycipher/model.py
    from cipher_tool.core.base import BaseCipher
 
    class MyCipher(BaseCipher):
@@ -65,21 +65,21 @@ pytest tests/ --cov=cipher_tool
 3. Add to registry:
    ```python
    # cipher_tool/core/registry.py
-   from cipher_tool.classical.substitution.myciper.model import MyCipher
+   from cipher_tool.classical.substitution.mycipher.model import MyCipher
    
    CIPHER_REGISTRY = {
        # ... existing ciphers
-       "myciper": MyCipher,
+       "mycipher": MyCipher,
    }
    ```
 
 4. Add tests:
    ```python
    # tests/test_ciphers.py
-   def test_myciper():
+   def test_mycipher():
        plaintext = "TEST"
-       ciphertext = encrypt("myciper", plaintext, key="mykey")
-       decrypted = decrypt("myciper", ciphertext, key="mykey")
+       ciphertext = encrypt("mycipher", plaintext, key="mykey")
+       decrypted = decrypt("mycipher", ciphertext, key="mykey")
        assert decrypted == plaintext
    ```
 

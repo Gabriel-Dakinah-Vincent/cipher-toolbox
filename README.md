@@ -65,10 +65,10 @@ cipher-tool decrypt caesar "KHOOR ZRUOG" --shift 3
 pip install cipher-toolbox
 
 # With MCP server support (for Claude Desktop / AI assistants)
-pip install cipher-toolbox[mcp]
+pip install "cipher-toolbox[mcp]"
 
 # Everything — dev tools + MCP (for contributors)
-pip install cipher-toolbox[all]
+pip install "cipher-toolbox[all]"
 ```
 
 ### From Source
@@ -84,7 +84,7 @@ pip install -e .
 ```bash
 git clone https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox.git
 cd cipher-toolbox
-pip install -e .[mcp]
+pip install -e ".[mcp]"
 ```
 
 ### Development Installation
@@ -92,7 +92,7 @@ pip install -e .[mcp]
 ```bash
 git clone https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox.git
 cd cipher-toolbox
-pip install -e .[dev]
+pip install -e ".[dev]"
 ```
 
 ## 💻 Command Line Interface
@@ -438,9 +438,9 @@ print(f"Caesar: {caesar_result}")  # Frequency analysis vulnerable
 vigenere_result = encrypt("vigenere", plaintext, key="SHORT")
 print(f"Vigenère: {vigenere_result}")  # Stronger but still breakable
 
-# Modern ciphers (cryptographically secure)
+# Modern ciphers (strong algorithms; add authenticated=True for data that matters)
 aes_result = encrypt("aes", plaintext, key="strongpassword")
-print(f"AES: {aes_result}")  # Cryptographically secure
+print(f"AES: {aes_result}")  # Default format does not detect tampering
 ```
 
 ### Historical Cipher Analysis
@@ -487,7 +487,7 @@ print(f"Long key result: {strong[:50]}...")
 - **XOR Cipher**: Only secure with truly random, one-time keys
 - **AES**: Cryptographically secure when used properly
 - **ChaCha20**: Modern, secure stream cipher
-- **RSA**: Secure for small messages, use OAEP padding in production
+- **RSA**: Public-key encryption, used here with OAEP padding
 
 ### Recommendations
 
@@ -514,7 +514,7 @@ The [Model Context Protocol](https://modelcontextprotocol.io) is an open standar
 ### Step 1 — Install with MCP Support
 
 ```bash
-pip install cipher-toolbox[mcp]
+pip install "cipher-toolbox[mcp]"
 ```
 
 This installs the core library plus [FastMCP](https://github.com/jlowin/fastmcp), which powers the MCP server.
@@ -529,7 +529,8 @@ cipher-toolbox-mcp --help
 You should see:
 
 ```
-usage: cipher-toolbox-mcp [-h] [--transport {stdio,http}] [--host HOST] [--port PORT]
+usage: cipher-toolbox-mcp [-h] [--transport {stdio,http}] [--host HOST]
+                          [--port PORT]
 
 Cipher Toolbox MCP Server — Tools, Resources, and Prompts.
 
@@ -537,7 +538,8 @@ options:
   -h, --help            show this help message and exit
   --transport {stdio,http}
                         Transport mode (default: stdio)
-  --host HOST
+  --host HOST           HTTP bind address (default: 127.0.0.1). The server has
+                        no authentication.
   --port PORT
 ```
 
@@ -854,7 +856,7 @@ python -m cipher_tool.mcp_server.server --transport stdio
 Make sure you installed with the `[mcp]` extra:
 
 ```bash
-pip install cipher-toolbox[mcp]
+pip install "cipher-toolbox[mcp]"
 ```
 
 Then verify:
@@ -889,7 +891,7 @@ If you have multiple Python versions, install in the correct one:
 
 ```bash
 # Example for Python 3.13 on Windows
-py -3.13 -m pip install cipher-toolbox[mcp]
+py -3.13 -m pip install "cipher-toolbox[mcp]"
 ```
 
 #### Server starts but Claude can't connect
@@ -928,7 +930,7 @@ pytest tests/ --cov=cipher_tool
 pytest tests/test_ciphers.py::test_caesar_cipher -v
 ```
 
-> **Note:** MCP tests are automatically skipped if `fastmcp` is not installed. Install with `pip install cipher-toolbox[mcp]` to run them.
+> **Note:** MCP tests are automatically skipped if `fastmcp` is not installed. Install with `pip install "cipher-toolbox[mcp]"` to run them.
 
 ## 🤝 Contributing
 
@@ -951,7 +953,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed instructions on adding new c
 
 - **12 Cipher Implementations**: Classical and modern algorithms
 - **MCP Server**: 5 tools, 6 resources, 8 prompts for AI assistant integration
-- **100% Test Coverage**: All ciphers and MCP primitives thoroughly tested
+- **Tested**: Automated tests for the ciphers, command line and MCP server
 - **Cross-Platform**: Works on Windows, macOS, and Linux
 - **Python 3.9+**: Modern Python support
 - **CLI + API + MCP**: Command-line, programmatic, and AI assistant interfaces
@@ -959,7 +961,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed instructions on adding new c
 ## 🔗 Related Projects
 
 - [cryptography](https://cryptography.io/) - Production-ready cryptographic library
-- [PyCrypto](https://www.dlitz.net/software/pycrypto/) - Python cryptography toolkit
+- [PyCryptodome](https://www.pycryptodome.org/) - Self-contained Python package of cryptographic primitives
 - [hashlib](https://docs.python.org/3/library/hashlib.html) - Built-in hashing algorithms
 
 ## 📚 References
@@ -973,7 +975,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed instructions on adding new c
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 👨💻 Author
+## 👨‍💻 Author
 
 **Gabriel Dakinah Vincent**
 - GitHub: [@Gabriel-Dakinah-Vincent](https://github.com/Gabriel-Dakinah-Vincent)

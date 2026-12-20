@@ -35,7 +35,7 @@ def test_missing_fastmcp_raises_helpful_error(monkeypatch):
 
     monkeypatch.setattr(builtins, "__import__", _fake_import)
     try:
-        with pytest.raises(ImportError, match=r"pip install cipher-toolbox\[mcp\]"):
+        with pytest.raises(ImportError, match=r'pip install "cipher-toolbox\[mcp\]"'):
             importlib.import_module("cipher_tool.mcp_server")
     finally:
         sys.modules.update(saved)
