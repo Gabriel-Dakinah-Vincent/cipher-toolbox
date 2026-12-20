@@ -155,10 +155,10 @@ cipher-tool encrypt affine "CRYPTOGRAPHY" --a 7 --b 3
 ```bash
 # Encrypt with keyword
 cipher-tool encrypt vigenere "HELLO WORLD" --key "SECRET"
-# Output: ZINCS KCVNH
+# Output: ZINCS PGVNU
 
 # Decrypt with same keyword
-cipher-tool decrypt vigenere "ZINCS KCVNH" --key "SECRET"
+cipher-tool decrypt vigenere "ZINCS PGVNU" --key "SECRET"
 # Output: HELLO WORLD
 
 # Longer messages
@@ -205,18 +205,19 @@ cipher-tool decrypt railfence "HOREL OLLWD" --rails 3
 
 # Different rail counts
 cipher-tool encrypt railfence "WE ARE DISCOVERED FLEE AT ONCE" --rails 4
-# Output: WECRLTEERDSOEEFEAOCAIVDEN
+# Output: W VFTEEDOE LA E RICRDE OCASEEN
 ```
 
 #### Columnar Transposition
 ```bash
 # Encrypt with keyword
 cipher-tool encrypt columnar "HELLO WORLD" --key "KEY"
-# Output: EHLOLWLORD
+# Output: EORXHLODLWLX
 
 # Decrypt with same keyword
-cipher-tool decrypt columnar "EHLOLWLORD" --key "KEY"
-# Output: HELLOWORLDX (padded with X)
+cipher-tool decrypt columnar "EORXHLODLWLX" --key "KEY"
+# Spaces are removed and the X padding is stripped
+# Output: HELLOWORLD
 
 # Longer messages
 cipher-tool encrypt columnar "ATTACK AT DAWN" --key "ZEBRA"
@@ -228,10 +229,10 @@ cipher-tool encrypt columnar "ATTACK AT DAWN" --key "ZEBRA"
 ```bash
 # Encrypt (returns hex)
 cipher-tool encrypt xor "HELLO" --key "SECRET"
-# Output: 1b0a001a1c
+# Output: 1b000f1e0a
 
 # Decrypt from hex
-cipher-tool decrypt xor "1b0a001a1c" --key "SECRET"
+cipher-tool decrypt xor "1b000f1e0a" --key "SECRET"
 # Output: HELLO
 
 # Longer messages
@@ -242,10 +243,10 @@ cipher-tool encrypt xor "This is a secret message" --key "PASSWORD"
 ```bash
 # Encrypt (returns base64)
 cipher-tool encrypt aes "Hello World" --key "mypassword"
-# Output: base64-encoded-string
+# Prints base64 text that differs on every run
 
-# Decrypt from base64
-cipher-tool decrypt aes "base64-string" --key "mypassword"
+# Decrypt: replace <ciphertext> with the text printed above
+cipher-tool decrypt aes "<ciphertext>" --key "mypassword"
 # Output: Hello World
 
 # Secure messages
@@ -256,10 +257,10 @@ cipher-tool encrypt aes "Sensitive data here" --key "supersecretkey123"
 ```bash
 # Encrypt (returns base64)
 cipher-tool encrypt chacha20 "Hello World" --key "mypassword"
-# Output: base64-encoded-string
+# Prints base64 text that differs on every run
 
-# Decrypt from base64
-cipher-tool decrypt chacha20 "base64-string" --key "mypassword"
+# Decrypt: replace <ciphertext> with the text printed above
+cipher-tool decrypt chacha20 "<ciphertext>" --key "mypassword"
 # Output: Hello World
 ```
 
@@ -269,11 +270,10 @@ cipher-tool decrypt chacha20 "base64-string" --key "mypassword"
 ```bash
 # Encrypt with default 2048-bit key
 cipher-tool encrypt rsa "HELLO"
-# Output: base64-encoded-string
+# Prints base64 text
 
-# Decrypt (uses same key pair)
-cipher-tool decrypt rsa "base64-string"
-# Output: HELLO
+# Each CLI run creates a new key pair, so the CLI cannot decrypt this later.
+# To decrypt, use the Python API within a single process.
 
 # Different key sizes
 cipher-tool encrypt rsa "TEST" --key-size 1024
@@ -309,7 +309,7 @@ print(result)  # RCLLA
 
 # Polyalphabetic ciphers
 result = encrypt("vigenere", "HELLO WORLD", key="SECRET")
-print(result)  # ZINCS KCVNH
+print(result)  # ZINCS PGVNU
 
 result = encrypt("autokey", "HELLO", key="KEY")
 print(result)  # RIJSS
@@ -319,7 +319,7 @@ result = encrypt("railfence", "HELLO WORLD", rails=3)
 print(result)  # HOREL OLLWD
 
 result = encrypt("columnar", "HELLO WORLD", key="KEY")
-print(result)  # EHLOLWLORD
+print(result)  # EORXHLODLWLX
 ```
 
 ### Modern Ciphers Examples
@@ -329,7 +329,7 @@ from cipher_tool import encrypt, decrypt
 
 # Symmetric ciphers
 result = encrypt("xor", "HELLO", key="SECRET")
-print(result)  # 1b0a001a1c (hex)
+print(result)  # 1b000f1e0a (hex)
 
 result = encrypt("aes", "Hello World", key="mypassword")
 print(result)  # base64-encoded string
@@ -371,7 +371,7 @@ key = "SECRET"
 
 # Encrypt all messages
 encrypted = [encrypt("vigenere", msg, key=key) for msg in messages]
-print(encrypted)  # ['ZINCS', 'KCVNH', 'KBDPEV', 'MCRQFCZ']
+print(encrypted)  # ['ZINCS', 'OSTCH', 'UMRYIK', 'LSQCFHP']
 
 # Decrypt all messages
 decrypted = [decrypt("vigenere", msg, key=key) for msg in encrypted]
@@ -839,7 +839,10 @@ cipher-toolbox-mcp --transport stdio
 #### HTTP mode (for web-based MCP clients)
 
 ```bash
-cipher-toolbox-mcp --transport http --host 0.0.0.0 --port 8000
+cipher-toolbox-mcp --transport http --port 8000
+
+# Listens on 127.0.0.1 by default. To accept remote connections, pass
+# --host 0.0.0.0, but note that the server has no authentication.
 ```
 
 #### As a Python module

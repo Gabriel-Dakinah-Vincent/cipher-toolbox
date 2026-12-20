@@ -15,7 +15,7 @@ class AtbashCipher(BaseCipher):
     def _atbash_transform(self, text: str) -> str:
         result = []
         for char in text:
-            if char.isalpha():
+            if self._is_letter(char):
                 if char.isupper():
                     result.append(chr(ord('Z') - (ord(char) - ord('A'))))
                 else:

@@ -7,21 +7,19 @@ class AutokeyCipher(BaseCipher):
     """
 
     def __init__(self, key: str = "KEY"):
+        self._require_key(key)
         self.key = key.upper()
 
     def encrypt(self, text: str) -> str:
         result = []
         key_stream = self.key
+        key_index = 0
         
-        for i, char in enumerate(text):
-            if char.isalpha():
-                # Extend key stream with plaintext character BEFORE encryption
-                if i >= len(self.key):
-                    key_stream += text[i - len(self.key)].upper()
-                
+        for char in text:
+            if self._is_letter(char):
                 base = ord('A') if char.isupper() else ord('a')
                 char_pos = ord(char.upper()) - ord('A')
-                key_pos = ord(key_stream[i]) - ord('A')
+                key_pos = ord(key_stream[key_index]) - ord('A')
                 
                 new_pos = (char_pos + key_pos) % 26
                 encrypted_char = chr(new_pos + ord('A'))
@@ -31,6 +29,10 @@ class AutokeyCipher(BaseCipher):
                     encrypted_char = encrypted_char.lower()
                 
                 result.append(encrypted_char)
+
+                # The plaintext letters extend the key stream
+                key_stream += char.upper()
+                key_index += 1
             else:
                 result.append(char)
         
@@ -42,7 +44,7 @@ class AutokeyCipher(BaseCipher):
         key_index = 0
         
         for char in text:
-            if char.isalpha():
+            if self._is_letter(char):
                 base = ord('A') if char.isupper() else ord('a')
                 char_pos = ord(char.upper()) - ord('A')
                 key_pos = ord(key_stream[key_index]) - ord('A')

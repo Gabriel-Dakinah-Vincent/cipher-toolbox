@@ -7,6 +7,7 @@ class XORCipher(BaseCipher):
     """
 
     def __init__(self, key: str = "SECRET"):
+        self._require_key(key)
         self.key = key.encode()
 
     def encrypt(self, text: str) -> str:

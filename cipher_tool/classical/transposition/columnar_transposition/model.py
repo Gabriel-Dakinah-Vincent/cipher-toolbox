@@ -7,6 +7,7 @@ class ColumnarTranspositionCipher(BaseCipher):
     """
 
     def __init__(self, key: str = "KEY"):
+        self._require_key(key)
         self.key = key.upper()
         self.key_order = self._get_key_order()
 
