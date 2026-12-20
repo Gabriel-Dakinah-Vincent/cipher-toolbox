@@ -1,19 +1,41 @@
 from cipher_tool.core.base import BaseCipher
 from cryptography.hazmat.primitives.asymmetric import rsa, padding
-from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives import hashes, serialization
 import base64
+import os
+from typing import Optional
 
 
 class RSACipher(BaseCipher):
     """
     RSA cipher implementation.
-    Note: This creates a new key pair for each instance.
-    In practice, you'd want to manage keys separately.
+    Without a key file, one key pair is generated per Python process and shared
+    by all instances, so ciphertext cannot be decrypted after the process exits.
+    Use generate_key_files() and pass a key file to keep a key.
     """
 
     _shared_keys = None  # Class variable to share keys across encrypt/decrypt
 
-    def __init__(self, key_size: int = 2048):
+    def __init__(
+        self,
+        key_size: int = 2048,
+        private_key_file: Optional[str] = None,
+        public_key_file: Optional[str] = None,
+        passphrase: Optional[str] = None,
+    ):
+        if private_key_file is not None and public_key_file is not None:
+            raise ValueError("Give either a private key file or a public key file, not both")
+
+        if private_key_file is not None:
+            self.private_key = self._load_private_key(private_key_file, passphrase)
+            self.public_key = self.private_key.public_key()
+            return
+
+        if public_key_file is not None:
+            self.private_key = None
+            self.public_key = self._load_public_key(public_key_file)
+            return
+
         # Use shared keys if they exist, otherwise create new ones
         if RSACipher._shared_keys is None:
             RSACipher._shared_keys = {
@@ -26,6 +48,83 @@ class RSACipher(BaseCipher):
         
         self.private_key = RSACipher._shared_keys['private']
         self.public_key = RSACipher._shared_keys['public']
+
+    @staticmethod
+    def generate_key_files(
+        private_key_file: str,
+        key_size: int = 2048,
+        passphrase: Optional[str] = None,
+    ) -> str:
+        """
+        Write a new key pair in PEM format and return the public key path.
+
+        The private key goes to private_key_file, created with owner-only
+        permissions (not enforced on Windows). The public key goes to the same
+        path with ".pub" added. Existing files are never overwritten.
+        """
+        public_key_file = f"{private_key_file}.pub"
+        for path in (private_key_file, public_key_file):
+            if os.path.lexists(path):
+                raise ValueError(f"Refusing to overwrite existing file: {path}")
+
+        if passphrase is None:
+            encryption = serialization.NoEncryption()
+        elif passphrase:
+            encryption = serialization.BestAvailableEncryption(passphrase.encode())
+        else:
+            raise ValueError("Passphrase must not be empty")
+
+        key = rsa.generate_private_key(public_exponent=65537, key_size=key_size)
+        private_pem = key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            encryption,
+        )
+        public_pem = key.public_key().public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+
+        fd = os.open(private_key_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(private_pem)
+        with open(public_key_file, "xb") as handle:
+            handle.write(public_pem)
+        return public_key_file
+
+    @staticmethod
+    def is_passphrase_protected(private_key_file: str) -> bool:
+        with open(private_key_file, "rb") as handle:
+            return b"ENCRYPTED" in handle.read()
+
+    @staticmethod
+    def _load_private_key(path: str, passphrase: Optional[str]):
+        password = None
+        if RSACipher.is_passphrase_protected(path):
+            if not passphrase:
+                raise ValueError("The private key is protected by a passphrase")
+            password = passphrase.encode()
+        with open(path, "rb") as handle:
+            data = handle.read()
+        try:
+            key = serialization.load_pem_private_key(data, password=password)
+        except ValueError:
+            raise ValueError(f"Could not load private key {path}: wrong passphrase or invalid file")
+        if not isinstance(key, rsa.RSAPrivateKey):
+            raise ValueError(f"Not an RSA private key: {path}")
+        return key
+
+    @staticmethod
+    def _load_public_key(path: str):
+        with open(path, "rb") as handle:
+            data = handle.read()
+        try:
+            key = serialization.load_pem_public_key(data)
+        except ValueError:
+            raise ValueError(f"Could not load public key: {path}")
+        if not isinstance(key, rsa.RSAPublicKey):
+            raise ValueError(f"Not an RSA public key: {path}")
+        return key
 
     def encrypt(self, text: str) -> str:
         text_bytes = text.encode()
@@ -55,6 +154,9 @@ class RSACipher(BaseCipher):
         return base64.b64encode(chunk_count + b''.join(encrypted_chunks)).decode()
 
     def decrypt(self, text: str) -> str:
+        if self.private_key is None:
+            raise ValueError("A private key is required to decrypt")
+
         try:
             # Decode from base64
             encrypted_data = base64.b64decode(text.encode())

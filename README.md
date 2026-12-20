@@ -272,8 +272,19 @@ cipher-tool decrypt chacha20 "<ciphertext>" --key "mypassword"
 cipher-tool encrypt rsa "HELLO"
 # Prints base64 text
 
-# Each CLI run creates a new key pair, so the CLI cannot decrypt this later.
-# To decrypt, use the Python API within a single process.
+# Without a key file, each run creates a new key pair, so this cannot be
+# decrypted later. To decrypt, create a key pair once and reuse it:
+cipher-tool keygen rsa_key.pem
+cipher-tool encrypt rsa "HELLO" --public-key rsa_key.pem.pub
+# Replace <ciphertext> with the text printed above
+cipher-tool decrypt rsa "<ciphertext>" --private-key rsa_key.pem
+
+# Protect the private key with a passphrase (you are prompted for it,
+# or set CIPHER_TOOL_PASSPHRASE)
+cipher-tool keygen protected_key.pem --passphrase
+
+# The private key is readable only by you (not enforced on Windows).
+# Existing key files are never overwritten. Do not commit private keys.
 
 # Different key sizes
 cipher-tool encrypt rsa "TEST" --key-size 1024
