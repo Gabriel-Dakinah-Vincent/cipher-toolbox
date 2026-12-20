@@ -64,6 +64,8 @@ From 0.1.10 you can also run the server without installing it: `uvx --with fastm
 | `rsa_keygen` | `key_size`, `include_private_key` (0.1.10) | Make a new key pair for the session |
 | `fetch_docs` | `topic` | Link to a page of this documentation |
 
+From 0.1.10 the server limits RSA `key_size` to 4096 bits.
+
 {% hint style="warning" %}
 Anything a tool receives or returns, including keys, becomes part of the conversation. Do not send real secrets. From 0.1.10, `rsa_keygen` returns the private key only when asked.
 {% endhint %}
