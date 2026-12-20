@@ -1,7 +1,6 @@
 ---
-description: >-
-  Contributing guidelines for Cipher Toolbox (Python cryptography and cipher
-  toolkit). Setup, tests, pull requests, and adding new cipher algorithms.
+description: Set up, test and submit changes to Cipher Toolbox.
+icon: code-pull-request
 ---
 
 # Contributing to Cipher Toolbox
@@ -10,19 +9,11 @@ Contribute to **Cipher Toolbox**, an open-source **Python cipher and cryptograph
 
 Keep changes small and reviewable. Add tests and docs with every change.
 
-### Jump to
-
-* [Development setup](contributing.md#development-setup)
-* [How to contribute](contributing.md#how-to-contribute)
-* [Adding new ciphers](contributing.md#adding-new-ciphers)
-* [Pull request process](contributing.md#pull-request-process)
-* [Code of conduct](contributing.md#code-of-conduct)
-
-### Development setup
+## Development setup
 
 Set up a Python development environment for the `cipher-toolbox` package. You will run the CLI and the Python API locally.
 
-#### Prerequisites
+### Prerequisites
 
 * Python 3.9+
 * Git
@@ -30,7 +21,7 @@ Set up a Python development environment for the `cipher-toolbox` package. You wi
 
 {% stepper %}
 {% step %}
-#### Fork and clone
+### Fork and clone
 
 1. Fork the repository.
 2. Clone your fork:
@@ -44,7 +35,7 @@ cd cipher-toolbox
 {% endstep %}
 
 {% step %}
-#### Create and activate a virtualenv
+### Create and activate a virtualenv
 
 Use a virtual environment for Python dependency isolation.
 
@@ -59,7 +50,7 @@ python -m venv venv
 {% endstep %}
 
 {% step %}
-#### Install dependencies
+### Install dependencies
 
 Install the package in editable mode with development dependencies.
 
@@ -71,7 +62,7 @@ python -m pip install -e ".[all]"
 {% endstep %}
 {% endstepper %}
 
-#### Run tests locally
+### Run tests locally
 
 Run the unit test suite before opening a pull request.
 
@@ -88,9 +79,9 @@ pytest tests/ --cov=cipher_tool
 ```
 {% endcode %}
 
-### How to contribute
+## How to contribute
 
-#### Reporting bugs
+### Reporting bugs
 
 Report bugs for the Cipher Toolbox CLI and Python API using GitHub issues.
 
@@ -99,13 +90,13 @@ Report bugs for the Cipher Toolbox CLI and Python API using GitHub issues.
 * Include expected vs actual behavior
 * Provide a minimal reproduction snippet or CLI command
 
-#### Reporting security vulnerabilities
+### Reporting security vulnerabilities
 
 Please do not report vulnerabilities in public issues. Use the [Security Policy](security.md).
 
 This follows coordinated vulnerability disclosure best practices. It aligns with ISO/IEC 29147 (disclosure) and ISO/IEC 30111 (handling).
 
-#### Suggesting features
+### Suggesting features
 
 Suggest features via a GitHub issue.
 
@@ -113,11 +104,11 @@ Suggest features via a GitHub issue.
 * Mention if it is a **classical cipher**, **modern cipher**, or tooling
 * Keep it aligned with the educational scope
 
-### Adding new ciphers
+## Adding new ciphers
 
 Cipher Toolbox includes classical and modern cipher algorithms. New cipher implementations should be easy to read and easy to test.
 
-#### 1) Put it in the right folder
+### 1) Put it in the right folder
 
 * `cipher_tool/classical/substitution/`
 * `cipher_tool/classical/polyalphabetic/`
@@ -125,7 +116,7 @@ Cipher Toolbox includes classical and modern cipher algorithms. New cipher imple
 * `cipher_tool/modern/symmetric/`
 * `cipher_tool/modern/asymmetric/`
 
-#### 2) Implement the cipher class
+### 2) Implement the cipher class
 
 {% code title="Cipher implementation skeleton" %}
 ```python
@@ -146,7 +137,7 @@ class MyCipher(BaseCipher):
 ```
 {% endcode %}
 
-#### 3) Register the cipher
+### 3) Register the cipher
 
 {% code title="Register the cipher" %}
 ```python
@@ -160,7 +151,7 @@ CIPHER_REGISTRY = {
 ```
 {% endcode %}
 
-#### 4) Add tests
+### 4) Add tests
 
 {% code title="Add tests" %}
 ```python
@@ -175,14 +166,14 @@ def test_mycipher():
 ```
 {% endcode %}
 
-#### Code style
+### Code style
 
 * Follow PEP 8
 * Use meaningful variable names
 * Add docstrings to classes and methods
 * Keep functions focused and small
 
-### Pull request process
+## Pull request process
 
 Pull requests are reviewed for correctness, tests, and documentation quality.
 
@@ -194,17 +185,13 @@ Pull requests are reviewed for correctness, tests, and documentation quality.
 6. Commit with clear messages
 7. Push and create a pull request
 
-#### Review checklist (recommended)
+### Review checklist (recommended)
 
 * Tests cover the change.
 * Docs match behavior.
 * Examples are copy-paste runnable.
 * Public APIs stay backward compatible when possible.
 
-### Code of conduct
-
-Follow the project [Code of Conduct](code-of-conduct.md). It applies to issues, pull requests, and discussions.
-
-### Questions
+## Questions
 
 Feel free to open an issue for questions or join discussions in the repository.

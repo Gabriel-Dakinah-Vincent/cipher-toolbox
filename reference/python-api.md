@@ -1,125 +1,79 @@
 ---
-description: Programmatic usage via encrypt() and decrypt().
+description: Use encrypt() and decrypt() from your own code.
+icon: code
 ---
 
 # Python API
 
-### Install
+## encrypt and decrypt
 
-{% code title="Install (Python)" %}
-```bash
-pip install cipher-toolbox
+{% code title="Signatures" %}
+```python
+# encrypt(cipher_name, text, **params) -> str
+# decrypt(cipher_name, text, **params) -> str
 ```
 {% endcode %}
 
-### Basic usage
+`cipher_name` is not case sensitive. `params` are listed in [Ciphers and parameters](ciphers-and-parameters.md).
 
 {% code title="Basic usage" %}
 ```python
 from cipher_tool import encrypt, decrypt
 
-ciphertext = encrypt("caesar", "HELLO WORLD", shift=3)
-plaintext = decrypt("caesar", ciphertext, shift=3)
+ciphertext = encrypt("vigenere", "HELLO WORLD", key="SECRET")
+print(ciphertext)  # ZINCS PGVNU
 
-print(ciphertext)  # KHOOR ZRUOG
-print(plaintext)   # HELLO WORLD
+print(decrypt("vigenere", ciphertext, key="SECRET"))  # HELLO WORLD
 ```
 {% endcode %}
 
-### Input and output formats
+## Handle errors
 
-* Classical ciphers usually return text.
-* `xor` returns **hex**.
-* `aes`, `chacha20`, and `rsa` return **base64**.
-* For `aes`, `chacha20`, and `rsa`, ciphertext can vary per run.
-  * This is expected due to random nonces, IVs, and padding.
+| Exception | When |
+| --- | --- |
+| `ValueError` | Unknown cipher, invalid key or parameter value, or failed decryption |
+| `TypeError` | A parameter the cipher does not take |
 
-{% hint style="info" %}
-Items marked **0.1.10** are on the `main` branch but not yet on PyPI. To use them now, install from source: `pip install "git+https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox.git"`
-{% endhint %}
-
-### Options added in 0.1.10
-
-{% code title="Authenticated mode, exact columnar, RSA key files (0.1.10)" %}
-```python
-from cipher_tool import encrypt, decrypt
-from cipher_tool.modern.asymmetric.rsa.model import RSACipher
-
-# AES or ChaCha20: detects tampering, needs a key
-token = encrypt("aes", "secret", key="a long passphrase", authenticated=True)
-print(decrypt("aes", token, key="a long passphrase", authenticated=True))
-
-# Columnar: keep spaces and add no padding
-ciphertext = encrypt("columnar", "HELLO WORLD", key="KEY", pad=False)
-print(decrypt("columnar", ciphertext, key="KEY", pad=False))
-
-# RSA: create a key pair once (existing files are never overwritten)
-RSACipher.generate_key_files("python_key.pem")
-ciphertext = encrypt("rsa", "HELLO", public_key_file="python_key.pem.pub")
-print(decrypt("rsa", ciphertext, private_key_file="python_key.pem"))
-```
-{% endcode %}
-
-`RSACipher` and `generate_key_files` also accept a `passphrase`.
-
-### Error handling
-
-{% code title="Error handling" %}
 ```python
 from cipher_tool import encrypt
 
 try:
-    encrypt("invalid_cipher", "test")
-except ValueError as e:
-    print(e)
+    encrypt("affine", "test", a=2, b=3)
+except ValueError as error:
+    print(error)  # 'a' must be coprime to 26
 ```
-{% endcode %}
 
-<details>
+## Process several messages
 
-<summary>More examples</summary>
-
-#### Classical
-
-{% code title="Classical ciphers" %}
 ```python
 from cipher_tool import encrypt, decrypt
 
-print(encrypt("atbash", "HELLO"))
-print(encrypt("affine", "HELLO", a=5, b=8))
-print(encrypt("vigenere", "HELLO WORLD", key="SECRET"))
-print(encrypt("railfence", "HELLO WORLD", rails=3))
+messages = ["HELLO", "WORLD"]
+encrypted = [encrypt("vigenere", message, key="SECRET") for message in messages]
+print(encrypted)  # ['ZINCS', 'OSTCH']
+print([decrypt("vigenere", item, key="SECRET") for item in encrypted])  # ['HELLO', 'WORLD']
 ```
-{% endcode %}
 
-#### Modern
+## Added in 0.1.10
 
-{% code title="Modern primitives" %}
-```python
-from cipher_tool import encrypt
+{% hint style="info" %}
+**New in 0.1.10**, which is not yet on PyPI. See [how to get it](../getting-started/installation.md#features-not-yet-on-pypi).
+{% endhint %}
 
-print(encrypt("xor", "HELLO", key="SECRET"))
-print(encrypt("aes", "Hello World", key="mypassword"))  # varies per run
-print(encrypt("chacha20", "Hello World", key="mypassword"))  # varies per run
-print(encrypt("rsa", "HELLO", key_size=2048))  # varies per run
-```
-{% endcode %}
-
-#### Batch processing
-
-{% code title="Batch processing" %}
+{% code title="0.1.10" %}
 ```python
 from cipher_tool import encrypt, decrypt
+from cipher_tool.core.registry import describe_ciphers
+from cipher_tool.modern.asymmetric.rsa.model import RSACipher
 
-messages = ["HELLO", "WORLD", "CIPHER", "TOOLBOX"]
-key = "SECRET"
+# Names, families and parameters, read from the code
+print(describe_ciphers()[0]["name"])  # caesar
 
-encrypted = [encrypt("vigenere", msg, key=key) for msg in messages]
-decrypted = [decrypt("vigenere", msg, key=key) for msg in encrypted]
-
-print(encrypted)
-print(decrypted)
+# An RSA key pair on disk
+RSACipher.generate_key_files("python_key.pem")
+ciphertext = encrypt("rsa", "HELLO", public_key_file="python_key.pem.pub")
+print(decrypt("rsa", ciphertext, private_key_file="python_key.pem"))  # HELLO
 ```
 {% endcode %}
 
-</details>
+`generate_key_files` and `RSACipher` accept a `passphrase`.

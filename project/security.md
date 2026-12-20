@@ -1,6 +1,11 @@
+---
+description: Supported versions and how to report a vulnerability.
+icon: shield
+---
+
 # Security Policy
 
-### Supported versions
+## Supported versions
 
 The following versions of **Cipher Toolbox** are currently supported with security updates:
 
@@ -13,13 +18,13 @@ Users are strongly encouraged to upgrade to the **latest version** to receive se
 
 ***
 
-### Reporting a vulnerability
+## Reporting a vulnerability
 
 If you discover a security vulnerability in this project, **please do not open a public issue**.
 
 Instead, report it responsibly by following the steps below.
 
-#### How to report
+### How to report
 
 * Use GitHub's private vulnerability reporting: open the repository's **Security** tab and choose **Report a vulnerability**
 * Include:
@@ -33,7 +38,7 @@ Instead, report it responsibly by following the steps below.
 
 ***
 
-### Response timeline
+## Response timeline
 
 Once a vulnerability is reported:
 
@@ -44,11 +49,11 @@ Once a vulnerability is reported:
 
 ***
 
-### Scope
+## Scope
 
 This project includes both **classical** and **modern** cryptographic algorithms.
 
-#### Important notes
+### Important notes
 
 * **Classical ciphers** (e.g. Caesar, Vigenère, Rail Fence) are:
   * Included for **educational purposes only**
@@ -61,7 +66,7 @@ The maintainers do **not** recommend using this library for protecting sensitive
 
 ***
 
-### Dependencies
+## Dependencies
 
 Cipher Toolbox relies on third-party libraries (e.g. `cryptography`).
 
@@ -70,7 +75,7 @@ Known vulnerabilities in dependencies should be reported if they impact this pro
 
 ***
 
-### Responsible disclosure
+## Responsible disclosure
 
 We value responsible disclosure and collaboration with the security community.
 
@@ -79,7 +84,7 @@ We value responsible disclosure and collaboration with the security community.
 
 ***
 
-### Disclaimer
+## Disclaimer
 
 This project is provided **as-is**, without warranty of any kind.\
 It is primarily intended for **learning, experimentation, and educational use**.
@@ -88,6 +93,6 @@ Use at your own risk.
 
 ***
 
-### Thank you
+## Thank you
 
 Thank you for helping keep **Cipher Toolbox** and its users safe.

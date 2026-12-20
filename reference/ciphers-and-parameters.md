@@ -1,69 +1,32 @@
 ---
-description: Supported ciphers, parameters, and format conventions.
+description: All 12 ciphers with their parameters and output formats.
+icon: table-list
 ---
 
 # Ciphers and parameters
 
-### Supported ciphers
+## At a glance
 
-#### Classical
+| Cipher | Name to use | Parameters (default) | Output |
+| --- | --- | --- | --- |
+| [Caesar](../ciphers/classical/substitution/caesar-cipher.md) | `caesar` | `shift` (3) | text |
+| [Atbash](../ciphers/classical/substitution/atbash-cipher.md) | `atbash` | none | text |
+| [Affine](../ciphers/classical/substitution/affine-cipher.md) | `affine` | `a` (5), `b` (8) | text |
+| [Vigenère](../ciphers/classical/polyalphabetic/vigenere-cipher.md) | `vigenere` | `key` ("KEY") | text |
+| [Beaufort](../ciphers/classical/polyalphabetic/beaufort-cipher.md) | `beaufort` | `key` ("KEY") | text |
+| [Autokey](../ciphers/classical/polyalphabetic/autokey-cipher.md) | `autokey` | `key` ("KEY") | text |
+| [Rail Fence](../ciphers/classical/transposition/rail-fence-cipher.md) | `railfence` | `rails` (3) | text |
+| [Columnar](../ciphers/classical/transposition/columnar-transposition.md) | `columnar` | `key` ("KEY"), `pad` (True) | text |
+| [XOR](../ciphers/modern/symmetric/xor-cipher.md) | `xor` | `key` ("SECRET") | hex |
+| [AES](../ciphers/modern/symmetric/aes-cipher.md) | `aes` | `key`, `authenticated` (False) | base64 |
+| [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) | `chacha20` | `key`, `authenticated` (False) | base64 |
+| [RSA](../ciphers/modern/asymmetric/rsa-cipher.md) | `rsa` | `key_size` (2048), key files | base64 |
 
-* Substitution: Caesar, Atbash, Affine
-* Polyalphabetic: Vigenère, Autokey, Beaufort
-* Transposition: Rail Fence, Columnar
+`pad`, `authenticated` and RSA key files are new in 0.1.10, which is [not yet on PyPI](../getting-started/installation.md#features-not-yet-on-pypi).
 
-#### Modern
+## Text handling
 
-* Symmetric: XOR, AES, ChaCha20
-* Asymmetric: RSA
-
-### Parameters
-
-| Cipher    | Parameters | Type | Notes             | Example          |
-| --------- | ---------- | ---- | ----------------- | ---------------- |
-| caesar    | `shift`    | int  | 0–25              | `shift=3`        |
-| atbash    | None       | -    | -                 | -                |
-| affine    | `a`, `b`   | int  | `a` coprime to 26 | `a=5, b=8`       |
-| vigenere  | `key`      | str  | non-empty         | `key="SECRET"`   |
-| autokey   | `key`      | str  | non-empty         | `key="KEY"`      |
-| beaufort  | `key`      | str  | non-empty         | `key="KEY"`      |
-| railfence | `rails`    | int  | >= 2              | `rails=3`        |
-| columnar  | `key`      | str  | non-empty         | `key="KEY"`      |
-| xor       | `key`      | str  | non-empty         | `key="SECRET"`   |
-| aes       | `key`      | str  | password string   | `key="password"` |
-| chacha20  | `key`      | str  | password string   | `key="password"` |
-| rsa       | `key_size` | int  | default 2048, minimum 1024 | `key_size=2048`  |
-
-#### Added in 0.1.10
-
-{% hint style="info" %}
-Items marked **0.1.10** are on the `main` branch but not yet on PyPI. To use them now, install from source: `pip install "git+https://github.com/Gabriel-Dakinah-Vincent/cipher-toolbox.git"`
-{% endhint %}
-
-| Cipher        | Parameter                             | Default | Notes                                   |
-| ------------- | ------------------------------------- | ------- | --------------------------------------- |
-| aes, chacha20 | `authenticated`                       | `False` | Tamper detection; requires `key`        |
-| columnar      | `pad`                                 | `True`  | `False` round-trips the text exactly    |
-| rsa           | `private_key_file`, `public_key_file` | none    | Give one; public keys can only encrypt  |
-| rsa           | `passphrase`                          | none    | For a protected private key             |
-
-### Input / output conventions
-
-{% hint style="info" %}
-Cipher Toolbox is educational. Text handling can vary by cipher. Check results with short known test vectors.
-{% endhint %}
-
-* Classical ciphers typically operate on letters.
-* Columnar removes spaces and pads with `X` unless `pad=False` (0.1.10).
-* Since 0.1.10, classical ciphers leave non-ASCII letters unchanged.
-* `xor` ciphertext is hex.
-* `aes`, `chacha20`, and `rsa` ciphertext is base64.
-* AES/ChaCha20/RSA ciphertext varies per run.
-
-### Security
-
-{% hint style="warning" %}
-Do not use this package to secure sensitive data. Use production-grade libraries instead.
-
-Without `key`, `aes` and `chacha20` use a public built-in key, which gives no secrecy.
-{% endhint %}
+* Classical substitution and polyalphabetic ciphers change only letters and keep everything else. Since 0.1.10, letters outside A to Z are also left unchanged.
+* Rail Fence reorders every character, including spaces.
+* Columnar removes spaces and pads with `X` unless `pad=False`.
+* AES, ChaCha20 and RSA produce different ciphertext on every run.
