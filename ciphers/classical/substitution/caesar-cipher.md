@@ -1,5 +1,5 @@
 ---
-description: Shift every letter by a fixed number of places.
+description: "Shift every letter by a fixed number of places."
 icon: rotate
 ---
 

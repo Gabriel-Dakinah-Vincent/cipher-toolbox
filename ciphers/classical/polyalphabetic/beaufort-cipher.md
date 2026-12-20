@@ -1,5 +1,5 @@
 ---
-description: A Vigenère relative that subtracts the message from the key.
+description: "A Vigenère relative that subtracts the message from the key."
 icon: arrows-rotate
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Combine each byte of the text with a repeating key.
+description: "Combine each byte of the text with a repeating key."
 icon: circle-xmark
 ---
 

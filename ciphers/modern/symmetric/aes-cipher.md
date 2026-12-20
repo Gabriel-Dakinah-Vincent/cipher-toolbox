@@ -1,5 +1,5 @@
 ---
-description: Advanced Encryption Standard with a 256-bit key.
+description: "Advanced Encryption Standard with a 256-bit key."
 icon: lock
 ---
 

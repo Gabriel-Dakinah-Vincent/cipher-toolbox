@@ -1,5 +1,5 @@
 ---
-description: A public key encrypts and a private key decrypts.
+description: "A public key encrypts and a private key decrypts."
 icon: user-lock
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Vigenère where the key continues with the message itself.
+description: "Vigenère where the key continues with the message itself."
 icon: wand-magic-sparkles
 ---
 

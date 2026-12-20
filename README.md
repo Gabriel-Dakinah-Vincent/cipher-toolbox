@@ -1,5 +1,5 @@
 ---
-description: Educational cipher toolkit with a CLI, a Python API and an MCP server.
+description: "Educational cipher toolkit with a CLI, a Python API and an MCP server."
 icon: house
 ---
 

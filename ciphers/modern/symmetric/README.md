@@ -1,5 +1,5 @@
 ---
-description: One shared key encrypts and decrypts.
+description: "One shared key encrypts and decrypts."
 icon: key
 ---
 

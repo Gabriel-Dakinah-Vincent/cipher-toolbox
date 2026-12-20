@@ -1,5 +1,5 @@
 ---
-description: Multiply and then shift each letter.
+description: "Multiply and then shift each letter."
 icon: function
 ---
 

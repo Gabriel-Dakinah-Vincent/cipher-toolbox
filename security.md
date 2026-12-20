@@ -1,5 +1,5 @@
 ---
-description: Which ciphers protect data, and which are for learning only.
+description: "Which ciphers protect data, and which are for learning only."
 icon: shield-halved
 ---
 

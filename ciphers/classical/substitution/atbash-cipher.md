@@ -1,5 +1,5 @@
 ---
-description: Mirror the alphabet: A becomes Z, B becomes Y.
+description: "Mirror the alphabet: A becomes Z, B becomes Y."
 icon: right-left
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Use encrypt() and decrypt() from your own code.
+description: "Use encrypt() and decrypt() from your own code."
 icon: code
 ---
 

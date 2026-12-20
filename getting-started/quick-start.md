@@ -1,5 +1,5 @@
 ---
-description: Encrypt and decrypt your first message in a minute.
+description: "Encrypt and decrypt your first message in a minute."
 icon: bolt
 ---
 

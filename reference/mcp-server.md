@@ -1,5 +1,5 @@
 ---
-description: Use Cipher Toolbox from AI assistants over the Model Context Protocol.
+description: "Use Cipher Toolbox from AI assistants over the Model Context Protocol."
 icon: plug
 ---
 

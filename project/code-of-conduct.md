@@ -1,5 +1,5 @@
 ---
-description: The standard of behaviour in this project.
+description: "The standard of behaviour in this project."
 icon: handshake
 ---
 

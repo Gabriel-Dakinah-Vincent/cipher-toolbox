@@ -1,5 +1,5 @@
 ---
-description: Set up, test and submit changes to Cipher Toolbox.
+description: "Set up, test and submit changes to Cipher Toolbox."
 icon: code-pull-request
 ---
 

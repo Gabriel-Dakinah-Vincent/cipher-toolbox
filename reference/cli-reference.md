@@ -1,5 +1,5 @@
 ---
-description: Commands, options and output formats of cipher-tool.
+description: "Commands, options and output formats of cipher-tool."
 icon: terminal
 ---
 

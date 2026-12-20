@@ -1,5 +1,5 @@
 ---
-description: Byte-level and public-key encryption.
+description: "Byte-level and public-key encryption."
 icon: microchip
 ---
 

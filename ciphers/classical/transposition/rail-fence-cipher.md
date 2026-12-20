@@ -1,5 +1,5 @@
 ---
-description: Write the text in a zigzag, then read it row by row.
+description: "Write the text in a zigzag, then read it row by row."
 icon: bars-staggered
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Install Cipher Toolbox with pip, from source, or with MCP support.
+description: "Install Cipher Toolbox with pip, from source, or with MCP support."
 icon: download
 ---
 

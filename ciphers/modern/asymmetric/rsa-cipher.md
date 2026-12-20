@@ -1,5 +1,5 @@
 ---
-description: Public-key encryption with RSA-OAEP and SHA-256.
+description: "Public-key encryption with RSA-OAEP and SHA-256."
 icon: user-lock
 ---
 

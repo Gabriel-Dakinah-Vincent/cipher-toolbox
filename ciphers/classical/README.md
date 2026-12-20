@@ -1,5 +1,5 @@
 ---
-description: Historical ciphers for learning how encryption works.
+description: "Historical ciphers for learning how encryption works."
 icon: scroll
 ---
 

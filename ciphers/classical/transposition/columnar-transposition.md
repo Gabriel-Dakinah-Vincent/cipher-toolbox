@@ -1,5 +1,5 @@
 ---
-description: Write the text in rows, then read the columns in keyword order.
+description: "Write the text in rows, then read the columns in keyword order."
 icon: table-columns
 ---
 

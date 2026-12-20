@@ -1,5 +1,5 @@
 ---
-description: Supported versions and how to report a vulnerability.
+description: "Supported versions and how to report a vulnerability."
 icon: shield
 ---
 

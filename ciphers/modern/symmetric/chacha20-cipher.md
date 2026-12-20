@@ -1,5 +1,5 @@
 ---
-description: A fast modern stream cipher.
+description: "A fast modern stream cipher."
 icon: bolt
 ---
 

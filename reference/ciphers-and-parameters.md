@@ -1,5 +1,5 @@
 ---
-description: All 12 ciphers with their parameters and output formats.
+description: "All 12 ciphers with their parameters and output formats."
 icon: table-list
 ---
 
