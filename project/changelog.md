@@ -18,6 +18,7 @@ icon: clock-rotate-left
 
 * MCP HTTP transport listens on `127.0.0.1` by default
 * `rsa_keygen` returns the private key only on request
+* The MCP server limits RSA `key_size` to 4096 bits
 
 ### Fixed
 
