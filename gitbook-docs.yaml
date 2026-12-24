@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Cipher Toolbox
+  structure:
+    - type: space
+      key: space-cipher-toolbox
+      title: Cipher Toolbox
+      path: cipher-toolbox
+      default: true
+      content:
+        directory: .
