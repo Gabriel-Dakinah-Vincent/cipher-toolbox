@@ -31,8 +31,8 @@ These standards apply in all project spaces. This includes issues, pull requests
 If you experience or witness unacceptable behavior:
 
 * Do not escalate in public threads.
-* Contact the maintainer using the communication method listed in the repository.
-* If the report is security-related, use the [Security Policy](security.md).
+* Report it privately through GitHub: open the repository's **Security** tab and choose **Report a vulnerability**. This private channel is used for conduct reports as well as security issues for now.
+* If the report is security-related, see the [Security Policy](security.md) for the same steps and the response timeline.
 
 ## Enforcement
 
