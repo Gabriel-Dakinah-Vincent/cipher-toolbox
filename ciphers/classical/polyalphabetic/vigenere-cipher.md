@@ -60,6 +60,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$k_i$$ | Constant | Number of the key letter at position $$i$$. The keyword repeats |
 | $$n$$ | Constant | Length of the keyword |
 | $$E(x_i)$$, $$D(y_i)$$ | Function | Encryption and decryption |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

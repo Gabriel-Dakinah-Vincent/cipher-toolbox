@@ -94,6 +94,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$N$$ | Constant | Random value, new for every message |
 | $$S(K, N)$$ | Function | Key stream, made by 20 rounds of adding, rotating and XOR-ing 32-bit words |
 | $$\oplus$$ | Operator | XOR: a result bit is 1 when the two bits differ |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

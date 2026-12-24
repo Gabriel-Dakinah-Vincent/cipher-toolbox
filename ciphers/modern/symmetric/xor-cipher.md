@@ -59,6 +59,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$k_{i \bmod n}$$ | Constant | Key byte used for it. The key has $$n$$ bytes and repeats |
 | $$\oplus$$ | Operator | XOR: a result bit is 1 when the two bits differ |
 | $$c_i$$ | Variable | Byte number $$i$$ of the ciphertext |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

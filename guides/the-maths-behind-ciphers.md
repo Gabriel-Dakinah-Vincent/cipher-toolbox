@@ -7,24 +7,37 @@ icon: square-root-variable
 
 Many ciphers are mathematical functions. Once you can read a function, you can read the formula on a cipher page and work it out by hand.
 
-One introductory maths course defines mathematics as “the study of patterns and structures”, a definition it credits to the American Mathematical Society. That fits ciphers well. A cipher is a pattern (the same rule applied to every letter) with a structure (a rule that can be undone). This page covers only the ideas used in this project, each shown on a real cipher.
+One introductory maths course defines mathematics as “the study of patterns and structures”, a definition it credits to the American Mathematical Society. The definition fits ciphers closely, because a cipher has both:
+
+* **A pattern.** The same rule is applied to every letter, so one short formula describes a message of any length.
+* **A structure.** The rule can be undone. Encrypting is a function, and decrypting is the function that reverses it. Without that structure a message could be scrambled but never read again.
+
+This page covers only the ideas this project uses, and shows each one on a real cipher from the library. Nothing is here for decoration.
+
+**How to use this page**
+
+1. Find your cipher in the table below. It lists the ideas the cipher uses and where to read about each one.
+2. When a sign is unfamiliar, look it up in the [symbol reference](#symbol-reference). It says how to read each sign aloud, what it means in this project and what the matching Python is.
+3. Try each idea in code. Every Python example on this page is run by the documentation checks and prints what its comment shows.
 
 ## Which ideas each cipher uses
 
-| Cipher | Maths ideas |
-| --- | --- |
-| [Caesar](../ciphers/classical/substitution/caesar-cipher.md) | Sets, functions, bijections, modular arithmetic, inverses |
-| [Atbash](../ciphers/classical/substitution/atbash-cipher.md) | Functions that are their own inverse, linear functions |
-| [Affine](../ciphers/classical/substitution/affine-cipher.md) | Linear functions and equations, greatest common divisor, modular inverse, counting, inclusion–exclusion, pigeonhole principle |
-| [Vigenère](../ciphers/classical/polyalphabetic/vigenere-cipher.md) | Sequences, indices, modular arithmetic, the rule of product |
-| [Beaufort](../ciphers/classical/polyalphabetic/beaufort-cipher.md) | Subtraction modulo 26, self-inverse functions |
-| [Autokey](../ciphers/classical/polyalphabetic/autokey-cipher.md) | Sequences defined from earlier terms, piecewise functions |
-| [Rail Fence](../ciphers/classical/transposition/rail-fence-cipher.md) | Permutations, periodic functions |
-| [Columnar](../ciphers/classical/transposition/columnar-transposition.md) | Permutations, factorials, rounding down, grids |
-| [XOR](../ciphers/modern/symmetric/xor-cipher.md) | Binary numbers, Boolean logic, the laws of XOR |
-| [AES](../ciphers/modern/symmetric/aes-cipher.md) | Blocks, chaining, finite fields, powers of 2 |
-| [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) | Modular addition, bit rotation, XOR |
-| [RSA](../ciphers/modern/asymmetric/rsa-cipher.md) | Prime numbers, power functions, modular powers |
+| Cipher | Maths ideas | Read about it |
+| --- | --- | --- |
+| [Caesar](../ciphers/classical/substitution/caesar-cipher.md) | Sets, functions, bijections, modular arithmetic, inverses | [Sets](#sets-the-alphabet-and-the-keys), [Functions](#what-is-a-function), [Letters as numbers](#letters-as-numbers), [Modular arithmetic](#modular-arithmetic), [Inverse functions](#inverse-functions-how-decryption-works) |
+| [Atbash](../ciphers/classical/substitution/atbash-cipher.md) | Functions that are their own inverse, linear functions | [Inverse functions](#inverse-functions-how-decryption-works), [Linear functions](#linear-functions) |
+| [Affine](../ciphers/classical/substitution/affine-cipher.md) | Linear functions and equations, greatest common divisor, modular inverse, counting, inclusion–exclusion, pigeonhole principle | [Linear functions](#linear-functions), [Greatest common divisor](#greatest-common-divisor-and-coprime-numbers), [Modular inverse](#modular-inverse), [Linear equations](#solving-a-linear-equation), [Counting](#counting-keys-and-counting-letters) |
+| [Vigenère](../ciphers/classical/polyalphabetic/vigenere-cipher.md) | Sequences, indices, modular arithmetic, the rule of product | [Sequences](#sequences-and-indices), [Modular arithmetic](#modular-arithmetic), [Counting](#counting-keys-and-counting-letters) |
+| [Beaufort](../ciphers/classical/polyalphabetic/beaufort-cipher.md) | Subtraction modulo 26, self-inverse functions, the rule of product | [Subtraction modulo 26](#subtraction-modulo-26), [Inverse functions](#inverse-functions-how-decryption-works), [Counting](#counting-keys-and-counting-letters) |
+| [Autokey](../ciphers/classical/polyalphabetic/autokey-cipher.md) | Sequences defined from earlier terms, piecewise functions | [Sequences](#sequences-and-indices), [Modular arithmetic](#modular-arithmetic) |
+| [Rail Fence](../ciphers/classical/transposition/rail-fence-cipher.md) | Permutations, periodic functions | [Permutations](#permutations), [Periodic functions](#periodic-functions) |
+| [Columnar](../ciphers/classical/transposition/columnar-transposition.md) | Permutations, factorials, rounding down, grids | [Permutations](#permutations), [Grids](#grids-rows-and-columns), [Counting](#counting-keys-and-counting-letters) |
+| [XOR](../ciphers/modern/symmetric/xor-cipher.md) | Binary numbers, Boolean logic, the laws of XOR, bytes and hexadecimal | [Logic](#logic-true-false-and-statements), [XOR](#binary-numbers-and-xor), [Bytes and base64](#bytes-hexadecimal-and-base64) |
+| [AES](../ciphers/modern/symmetric/aes-cipher.md) | Blocks, padding, chaining, finite fields, powers of 2, bytes and base64 | [Blocks and padding](#blocks-padding-and-chaining), [Finite fields](#finite-fields), [Exponents](#exponents-and-logarithms), [Bytes and base64](#bytes-hexadecimal-and-base64) |
+| [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) | Modular addition, bit rotation, XOR, bytes and base64 | [Add, rotate, XOR](#add-rotate-xor), [XOR](#binary-numbers-and-xor), [Bytes and base64](#bytes-hexadecimal-and-base64) |
+| [RSA](../ciphers/modern/asymmetric/rsa-cipher.md) | Prime numbers, power functions, modular powers, Euler's totient, the modular inverse of an exponent, message blocks | [Primes and powers](#primes-and-modular-powers), [Modular inverse](#modular-inverse), [Blocks and padding](#blocks-padding-and-chaining) |
+
+An idea that several ciphers use, such as modular arithmetic or XOR, is explained once and linked from each of them.
 
 ## Sets: the alphabet and the keys
 
@@ -39,7 +52,7 @@ Read it as "A is the set containing A, B, C, and so on up to Z".
 | Written | Read as |
 | --- | --- |
 | $$x \in A$$ | x is an element of A: x is one of the letters |
-| $$|A| = 26$$ | the size of A is 26 |
+| $$\lvert A \rvert = 26$$ | the size of A is 26 |
 | $$\forall x \in A$$ | for every x in A |
 | $$\{a \mid 1 \le a \le 25\}$$ | the set of all a such that a is between 1 and 25 |
 | $$\mathbb{Z}$$ | the integers: whole numbers, including negative ones |
@@ -99,13 +112,15 @@ A function can also be written as a list of **ordered pairs**, input first. Caes
 | $$p \oplus k$$ | p XOR k |
 | $$m^e$$ | m to the power e |
 | $$x \in A$$ | x is an element of A |
-| $$|A|$$ | the size of the set A |
+| $$\lvert A \rvert$$ | the size of the set A |
 | $$n!$$ | n factorial |
 | $$P \Rightarrow Q$$ | if P, then Q |
 | $$P \Leftrightarrow Q$$ | P if and only if Q |
 | $$\neg P$$ | not P |
 | $$P \land Q$$ | P and Q |
 | $$P \lor Q$$ | P or Q |
+
+A longer list, with the matching Python for each sign, is in the [symbol reference](#symbol-reference).
 
 ## Notation, formulas and statements
 
@@ -135,6 +150,136 @@ Take care with the reverse direction. "If the shift is 29, then it acts like a s
 Some cipher pages do not have a Solution tab. [AES](../ciphers/modern/symmetric/aes-cipher.md) and [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) take many rounds of mixing, which is not practical to work by hand. They show the size of the output instead.
 
 The formulas are written in a notation called LaTeX. For example, `\bmod` gives $$\bmod$$, `\oplus` gives $$\oplus$$ and `x_i` gives $$x_i$$. You never need to type it to use the library.
+
+## Symbol reference
+
+Every sign used on the cipher pages, grouped by what it does. **Read as** is what to say aloud. **In Python** is the matching code where one exists. To look up a sign you have only seen written, find its group first.
+
+### Sets and membership
+
+| Symbol | Read as | Meaning in this project | In Python |
+| --- | --- | --- | --- |
+| $$\{A, B, C\}$$ | the set containing A, B and C | A collection of different items. Order does not matter | `{"A", "B", "C"}` |
+| $$x \in A$$ | x is an element of A, or x belongs to A | x is one of the letters. $$H \in A$$ is true | `x in A` |
+| $$x \notin A$$ | x is not an element of A | $$! \notin A$$: a mark that is not a letter, so Caesar leaves it unchanged | `x not in A` |
+| $$\forall$$ | for every, or for all | $$\forall x \in A$$ means "for every letter x" | `all(...)` |
+| $$\lvert A \rvert$$ | the size of A | The number of items in A. Here $$\lvert A \rvert = 26$$ | `len(A)` |
+| $$\{a \mid \dots\}$$ | the set of all a such that … | Set-builder notation. The bar means "such that" | `{a for a in ... if ...}` |
+| $$\cup$$ | union | Items in either set | `A.union(B)` |
+| $$\cap$$ | intersection | Items in both sets | `A.intersection(B)` |
+| $$A \times B$$ | the Cartesian product of A and B | Every pair $$(a, b)$$. It has $$\lvert A \rvert \cdot \lvert B \rvert$$ pairs | `itertools.product(A, B)` |
+| $$\mathbb{N}$$, $$\mathbb{Z}$$ | the natural numbers, the integers | 0, 1, 2, … and the same with negative numbers. A Caesar shift is in $$\mathbb{Z}$$ | `int` |
+| $$\dots$$ | and so on | The pattern continues | none |
+
+### Functions and positions
+
+| Symbol | Read as | Meaning in this project | In Python |
+| --- | --- | --- | --- |
+| $$f(x)$$ | f of x | The output of the rule $$f$$ for the input $$x$$. It is not $$f$$ times $$x$$ | `f(x)` |
+| $$f: X \to Y$$ | f maps X to Y | $$X$$ is the domain, the allowed inputs. $$Y$$ is the codomain, where outputs land | `def f(x: int) -> int` |
+| $$E$$, $$D$$ | E and D | Encryption and decryption | `encrypt`, `decrypt` |
+| $$D(E(x))$$ | D of E of x | Encrypt first, then decrypt the result. The innermost brackets are worked out first | `decrypt(encrypt(x))` |
+| $$(x, y)$$ | the pair x, y | An ordered pair: the input, then its output | `(x, y)` |
+| $$a^{-1}$$ | the inverse of a | In a cipher, the number with $$a \cdot a^{-1} \bmod 26 = 1$$ | `pow(a, -1, 26)` |
+| $$x_i$$ | x sub i | Item number $$i$$ of a list, counting from 0 | `x[i]` |
+| $$x_{i-1}$$ | x sub i minus 1 | The item just before item $$i$$. Braces group everything in the subscript | `x[i - 1]` |
+
+### Arithmetic, rounding and counting
+
+| Symbol | Read as | Meaning in this project | In Python |
+| --- | --- | --- | --- |
+| $$+$$, $$-$$ | plus, minus | Moving along the alphabet | `+`, `-` |
+| $$\cdot$$, $$\times$$ | times | Multiplication. A dot is used so it is not mistaken for the letter x | `*` |
+| $$\dfrac{a}{b}$$ | a divided by b | Division | `/` |
+| $$a^b$$ | a to the power b | $$a$$ multiplied by itself $$b$$ times | `a ** b` |
+| $$a \bmod n$$ | a modulo n | The remainder after dividing $$a$$ by $$n$$. Always between 0 and $$n - 1$$ | `a % n` |
+| $$a \equiv b \pmod n$$ | a is congruent to b modulo n | Some books write this for "equal after taking the remainder". These pages write $$=$$ and put $$\bmod$$ in the formula instead | `a % n == b % n` |
+| $$\lfloor x \rfloor$$ | the floor of x, or x rounded down | $$\lfloor 7 / 3 \rfloor = 2$$ | `7 // 3` |
+| $$\lceil x \rceil$$ | the ceiling of x, or x rounded up | $$\lceil 10 / 3 \rceil = 4$$ | `math.ceil(x)` |
+| $$\min(a, b)$$ | the smaller of a and b | Picks the rail in Rail Fence | `min(a, b)` |
+| $$\gcd(a, b)$$ | the greatest common divisor of a and b | The largest number that divides both | `math.gcd(a, b)` |
+| $$n!$$ | n factorial | $$1 \cdot 2 \cdots n$$, the ways to arrange $$n$$ different items | `math.factorial(n)` |
+| $$P(n, k)$$ | the arrangements of k items chosen from n | $$n! / (n - k)!$$. Order matters | `math.perm(n, k)` |
+| $$\varphi(n)$$ | phi of n, Euler's totient | How many numbers from 1 to $$n$$ are coprime to $$n$$. $$\varphi(55) = 40$$ | counted with `math.gcd` |
+| $$\log_2 x$$ | log base 2 of x | The power of 2 that gives $$x$$ | `math.log2(x)` |
+
+### Comparison
+
+| Symbol | Read as | Meaning in this project | In Python |
+| --- | --- | --- | --- |
+| $$=$$ | is equal to | Both sides have the same value | `==` |
+| $$\neq$$ | is not equal to | $$\gcd(a, 26) \neq 1$$ means $$a$$ shares a factor with 26 | `!=` |
+| $$<$$, $$>$$ | is less than, is greater than | $$i < m$$ picks the first letters of an Autokey message | `<`, `>` |
+| $$\le$$, $$\ge$$ (also written $$\geq$$) | is less than or equal to, is greater than or equal to | $$1 \le a \le 25$$ means "a is between 1 and 25, including both" | `<=`, `>=` |
+
+### Logic and statements
+
+| Symbol | Read as | Meaning in this project | In Python |
+| --- | --- | --- | --- |
+| $$\neg A$$ | not A | True when $$A$$ is false | `not A` |
+| $$A \land B$$ | A and B | True when both are true | `A and B` |
+| $$A \lor B$$ | A or B | True when at least one is true | `A or B` |
+| $$A \oplus B$$ | A XOR B | True when exactly one is true. On bytes, it is done bit by bit | `A ^ B` |
+| $$P \Rightarrow Q$$ | if P, then Q, or P implies Q | The form of every Statement tab | `(not P) or Q` |
+| $$P \Leftrightarrow Q$$ | P if and only if Q | Both $$P \Rightarrow Q$$ and $$Q \Rightarrow P$$ | `P == Q` |
+
+### How a formula is laid out
+
+| What you see | Read as | Meaning in this project | In Python |
+| --- | --- | --- | --- |
+| A large brace with one line per case, written `\begin{cases} ... \end{cases}` | a piecewise function | Use the line whose condition is true, as in Autokey | `if`, `elif`, `else` |
+| $$\quad$$, $$\qquad$$ | a gap | A small or a large space. It separates several formulas on one line, as in $$P = 2(rails - 1) \qquad t = i \bmod P$$ | none |
+| $$\left( \dots \right)$$ | ordinary brackets | Brackets drawn tall enough to hold what is inside. Read them as normal brackets | `( )` |
+| $$\text{and}$$ | plain words | Words inside a formula, such as "and" or "for some" | none |
+
+### Reading a sentence of symbols
+
+Read from left to right. When brackets are nested, work from the inside out. Here is the claim every cipher in this library makes:
+
+$$
+\forall x \in A,\ D(E(x)) = x
+$$
+
+| Piece | Read as |
+| --- | --- |
+| $$\forall x \in A$$ | for every letter x in the alphabet |
+| $$E(x)$$ | encrypt x |
+| $$D(E(x))$$ | then decrypt the result |
+| $$= x$$ | and you get x back |
+
+Together: "For every letter x in the alphabet, decrypting the encryption of x gives x back."
+
+The Vigenère and XOR pages combine a subscript with a remainder:
+
+$$
+x_i \oplus k_{i \bmod n}
+$$
+
+| Piece | Read as |
+| --- | --- |
+| $$x_i$$ | item number i of the message |
+| $$k_{i \bmod n}$$ | the key item at position i modulo n, so the key repeats |
+| $$\oplus$$ | XOR the two |
+
+Together: "XOR message item i with key item i modulo n."
+
+Several of these signs have a direct Python form, and you can check them there:
+
+```python
+from math import factorial, gcd, perm
+
+alphabet = set("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+print("H" in alphabet)  # True
+print("!" in alphabet)  # False
+print(len(alphabet))  # 26
+print(len({1, 2, 3}.union({3, 4})))  # 4
+print(len({1, 2, 3}.intersection({3, 4})))  # 1
+print(-1 % 26)  # 25
+print(7 ^ 3)  # 4
+print(gcd(8, 26))  # 2
+print(factorial(4))  # 24
+print(perm(26, 2))  # 650
+```
 
 ## Domain, codomain and range
 
@@ -191,6 +336,25 @@ E(x) = \begin{cases} x + 3 & 0 \le x \le 22 \\ x - 23 & 23 \le x \le 25 \end{cas
 $$
 
 Read it as "E of x is x plus 3 when x is between 0 and 22, and x minus 23 when x is between 23 and 25". Both pieces give the same result as $$(x + 3) \bmod 26$$.
+
+## Subtraction modulo 26
+
+[Beaufort](../ciphers/classical/polyalphabetic/beaufort-cipher.md) subtracts the letter from the key, $$(k - x) \bmod 26$$, and decrypting [Vigenère](../ciphers/classical/polyalphabetic/vigenere-cipher.md) subtracts the key, $$(y - k) \bmod 26$$. Either can go below zero. The remainder rule still applies: add 26 until the result is between 0 and 25.
+
+For example, take the letter L (11) and the key letter K (10). Then $$10 - 11 = -1$$, and $$-1 + 26 = 25$$, which is Z.
+
+Subtraction is not commutative: $$k - x$$ and $$x - k$$ are different. Swapping them gives a different cipher, so the order in the formula matters.
+
+```python
+print((10 - 11) % 26)  # 25
+print((11 - 10) % 26)  # 1
+```
+
+Beaufort undoes itself because subtracting from the key twice returns the letter:
+
+$$
+k - (k - x) = x
+$$
 
 ## Inverse functions: how decryption works
 
@@ -310,6 +474,30 @@ $$
 
 [Vigenère](../ciphers/classical/polyalphabetic/vigenere-cipher.md) and [XOR](../ciphers/modern/symmetric/xor-cipher.md) repeat their keys this way. [Autokey](../ciphers/classical/polyalphabetic/autokey-cipher.md) builds its key stream from earlier letters of the message. It is a **piecewise** function: one rule for the first letters and another for the rest.
 
+## Periodic functions
+
+A function is **periodic** with period $$P$$ if its output repeats every $$P$$ steps:
+
+$$
+f(i + P) = f(i)
+$$
+
+Read it as "f of i plus P is equal to f of i". The remainder $$i \bmod P$$ is periodic: it counts $$0, 1, \dots, P - 1$$ and then starts again. A repeating keyword is periodic too, with the length of the keyword as its period.
+
+[Rail Fence](../ciphers/classical/transposition/rail-fence-cipher.md) uses this to follow a zigzag. With $$r$$ rails, one trip down and back up takes $$P = 2(r - 1)$$ steps. The position inside the trip is $$t = i \bmod P$$. On the way down the rail is $$t$$. On the way up it is the mirror image, $$P - t$$. The smaller of the two is always the right rail:
+
+$$
+rail(i) = \min(t,\ P - t)
+$$
+
+```python
+rails = 3
+P = 2 * (rails - 1)
+print([min(i % P, P - i % P) for i in range(11)])  # [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2]
+```
+
+The list goes down the rails and back up, and repeats every $$P = 4$$ steps.
+
 ## Permutations
 
 A **permutation** rearranges items without changing them. [Rail Fence](../ciphers/classical/transposition/rail-fence-cipher.md) and [Columnar transposition](../ciphers/classical/transposition/columnar-transposition.md) are permutations of the message.
@@ -321,6 +509,29 @@ from math import factorial
 
 print(factorial(3))  # 6
 print(factorial(10))  # 3628800
+```
+
+## Grids, rows and columns
+
+[Columnar transposition](../ciphers/classical/transposition/columnar-transposition.md) writes the text into a grid that is $$w$$ characters wide, where $$w$$ is the length of the keyword. Position $$i$$ lands in:
+
+| Part | Formula | Python |
+| --- | --- | --- |
+| Row | $$\lfloor i / w \rfloor$$ | `i // w` |
+| Column | $$i \bmod w$$ | `i % w` |
+
+$$\lfloor x \rfloor$$ means "round down to a whole number". With $$w = 3$$, position 7 is in row $$\lfloor 7 / 3 \rfloor = 2$$ and column $$7 \bmod 3 = 1$$.
+
+The grid needs $$\lceil n / w \rceil$$ rows for $$n$$ characters. $$\lceil x \rceil$$ means "round up". Ten characters in a grid 3 wide need 4 rows, which hold 12 characters, so the last 2 cells are filled with padding.
+
+```python
+from math import ceil
+
+print(7 // 3)  # 2
+print(7 % 3)  # 1
+print(divmod(7, 3))  # (2, 1)
+print(ceil(10 / 3))  # 4
+print(4 * 3 - 10)  # 2
 ```
 
 ## Counting keys and counting letters
@@ -458,6 +669,32 @@ print(format(p ^ k, "08b"))  # 00011011
 print(chr((p ^ k) ^ k))  # H
 ```
 
+## Bytes, hexadecimal and base64
+
+Computers store text as **bytes**. A byte is 8 bits, so it holds one of $$2^8 = 256$$ values, from 0 to 255. The letter H is stored as the number 72, which is `01001000` in binary.
+
+The ciphers show their output as text in one of two encodings:
+
+| Encoding | Bits in each character | Characters used | Shown by |
+| --- | --- | --- | --- |
+| Hexadecimal | 4 | 0 to 9 and a to f | [XOR](../ciphers/modern/symmetric/xor-cipher.md) |
+| Base64 | 6 | A to Z, a to z, 0 to 9, `+` and `/` | [AES](../ciphers/modern/symmetric/aes-cipher.md) and [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) |
+
+A byte is always two hexadecimal characters, so `1b` is the byte $$1 \cdot 16 + 11 = 27$$, or `00011011`. Base64 takes 3 bytes (24 bits) at a time and writes them as 4 characters (4 times 6 bits). So $$n$$ bytes become $$4 \lceil n / 3 \rceil$$ characters.
+
+```python
+import base64
+
+print(ord("H"))  # 72
+print(hex(72))  # 0x48
+print(format(72, "08b"))  # 01001000
+print(format(0x1B, "08b"))  # 00011011
+print(len(base64.b64encode(bytes(32))))  # 44
+print(len(base64.b64encode(bytes(27))))  # 36
+```
+
+These are the sizes on the [AES](../ciphers/modern/symmetric/aes-cipher.md) and [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) pages: 32 bytes give 44 characters and 27 bytes give 36.
+
 ## Exponents and logarithms
 
 An **exponential function** repeats multiplication, with a fixed base and a changing exponent: $$2^n$$. Key spaces grow this way. Each extra bit of key doubles the number of keys, which is why $$2^{128}$$ is so much bigger than $$2^{64}$$.
@@ -498,6 +735,52 @@ This is a **power function** of the message $$m$$: the exponent $$e$$ is fixed a
 print(pow(7, 3, 55))  # 13
 print(pow(13, 27, 55))  # 7
 ```
+
+### Why RSA decrypts
+
+Count the numbers from 1 to $$n$$ that are coprime to $$n$$, as was done for 26 in the [Affine cipher](../ciphers/classical/substitution/affine-cipher.md). This count is written $$\varphi(n)$$, "phi of n", and is called **Euler's totient**. For $$n = pq$$ with two different primes, $$\varphi(n) = (p - 1)(q - 1)$$. For $$n = 55$$ it is $$4 \cdot 10 = 40$$.
+
+**Euler's theorem** says that if $$m$$ is coprime to $$n$$, then $$m^{\varphi(n)} \bmod n = 1$$. The private exponent $$d$$ is the modular inverse of $$e$$, but modulo $$\varphi(n)$$ instead of 26, so $$e \cdot d = 1 + k \varphi(n)$$ for some whole number $$k$$. Then:
+
+$$
+m^{e d} \bmod n = m \cdot \left(m^{\varphi(n)}\right)^k \bmod n = m \cdot 1 \bmod n = m
+$$
+
+Read it as "m to the power e times d, modulo n, is m times, m to the power phi of n, all to the power k, which is m times 1, which is m". The steps above are for $$m$$ coprime to $$n$$. The result also holds for every $$m$$ when $$n$$ is a product of two different primes, which is how RSA is used.
+
+```python
+from math import gcd
+
+print(sum(1 for m in range(1, 56) if gcd(m, 55) == 1))  # 40
+print(pow(7, 40, 55))  # 1
+print(pow(3, -1, 40))  # 27
+print(pow(pow(7, 3, 55), 27, 55))  # 7
+```
+
+## Blocks, padding and chaining
+
+[AES](../ciphers/modern/symmetric/aes-cipher.md) is a **block cipher**: it works on blocks of 16 bytes. A message rarely fills a whole number of blocks, so the last one is **padded**. With PKCS7 padding, the cipher adds $$n$$ bytes that each hold the value $$n$$, where:
+
+$$
+n = 16 - (\text{length} \bmod 16)
+$$
+
+Read it as "n is equal to 16 minus the length modulo 16". If the length is already a multiple of 16, then $$n = 16$$ and a whole extra block is added. That way the last byte always says how many bytes to remove. The number of blocks is $$\lceil (\text{length} + n) / 16 \rceil$$.
+
+```python
+from math import ceil
+
+print(16 - 11 % 16)  # 5
+print(16 - 16 % 16)  # 16
+print(ceil((11 + 5) / 16))  # 1
+print(ceil((16 + 16) / 16))  # 2
+```
+
+**Chaining.** If every block were encrypted on its own, two equal blocks would give two equal ciphertext blocks. In CBC mode, each plaintext block is XOR-ed with the ciphertext block before it, and the first with a random starting block, the $$IV$$. Decrypting uses the same earlier blocks, so each block depends on the one before it. This is a sequence defined from earlier terms, like the key stream in [Autokey](../ciphers/classical/polyalphabetic/autokey-cipher.md).
+
+**Stream ciphers** such as [ChaCha20](../ciphers/modern/symmetric/chacha20-cipher.md) have no blocks and no padding. They make a key stream as long as the message and XOR it in, so the output is exactly as long as the input.
+
+[RSA](../ciphers/modern/asymmetric/rsa-cipher.md) splits long messages into blocks too, but by size: a 2048-bit key holds 190 bytes per block, so a 200-byte message needs $$\lceil 200 / 190 \rceil = 2$$ blocks.
 
 ## Finite fields
 

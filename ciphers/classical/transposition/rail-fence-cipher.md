@@ -70,6 +70,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$P$$ | Constant | Period: how many steps one full zigzag takes |
 | $$t$$ | Variable | Where position $$i$$ falls inside the zigzag |
 | $$rail(i)$$ | Function | The row the character goes on, starting at 0 |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

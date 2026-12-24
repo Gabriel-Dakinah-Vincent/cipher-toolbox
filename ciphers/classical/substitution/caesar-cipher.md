@@ -61,6 +61,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$\bmod 26$$ | Constant | The remainder after dividing by 26, which wraps Z back to A |
 | $$E(x)$$ | Function | Output: the number of the encrypted letter |
 | $$D(y)$$ | Function | Output: the number of the decrypted letter |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

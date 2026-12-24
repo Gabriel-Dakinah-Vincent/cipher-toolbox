@@ -63,6 +63,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$b$$ | Constant | Shift. Any whole number works and is reduced modulo 26 |
 | $$a^{-1}$$ | Constant | Modular inverse: the number with $$a \cdot a^{-1} \bmod 26 = 1$$ |
 | $$E(x)$$, $$D(y)$$ | Function | Encryption and decryption |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

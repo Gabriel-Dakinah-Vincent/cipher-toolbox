@@ -56,6 +56,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$x$$ | Variable | Input: the letter's number, from A = 0 to Z = 25 |
 | $$25$$ | Constant | The number of Z, the last letter |
 | $$E(x)$$ | Function | Output: the mirrored letter's number |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

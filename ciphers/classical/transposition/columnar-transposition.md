@@ -80,6 +80,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$w$$ | Constant | Width of the grid: the length of the keyword |
 | $$n$$ | Variable | Length of the text in characters |
 | $$\lfloor \ \rfloor$$ | Constant | Round down to a whole number |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

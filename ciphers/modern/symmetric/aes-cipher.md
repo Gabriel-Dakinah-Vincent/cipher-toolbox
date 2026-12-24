@@ -97,6 +97,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$E_K$$, $$D_K$$ | Function | AES with key $$K$$ and its inverse. $$E_K$$ is 14 rounds of substituting, moving and mixing bytes |
 | $$IV$$ | Constant | Random starting block, new for every message |
 | $$\oplus$$ | Operator | XOR: a result bit is 1 when the two bits differ |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}

@@ -101,6 +101,8 @@ A *variable* changes from letter to letter. A *constant* stays fixed once you ha
 | $$\varphi(n) = (p - 1)(q - 1)$$ | Constant | Used to make the keys |
 | $$e$$ | Constant | Public exponent. This library uses 65537 |
 | $$d$$ | Constant | Private exponent, with $$e \cdot d \bmod \varphi(n) = 1$$ |
+
+Not sure what a sign means? See the [symbol reference](../../../guides/the-maths-behind-ciphers.md#symbol-reference).
 {% endtab %}
 
 {% tab title="Formula" %}
