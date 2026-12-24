@@ -45,8 +45,21 @@ python -m venv venv
 ```
 {% endcode %}
 
-* Windows: `venv\Scripts\activate`
-* macOS/Linux: `source venv/bin/activate`
+Then activate it:
+
+{% tabs %}
+{% tab title="macOS and Linux" %}
+```bash
+source venv/bin/activate
+```
+{% endtab %}
+
+{% tab title="Windows" %}
+```powershell
+venv\Scripts\activate
+```
+{% endtab %}
+{% endtabs %}
 {% endstep %}
 
 {% step %}

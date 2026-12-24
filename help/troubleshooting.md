@@ -113,7 +113,23 @@ ImportError: The cipher-toolbox MCP server requires the 'mcp' optional extra.
 
 **Cause:** The client does not see the environment where you installed it.
 
-**Fix:** Put the full path to `cipher-toolbox-mcp` in the client's configuration. Find it with `which cipher-toolbox-mcp`, or `where` on Windows. Then restart the client.
+**Fix:** Put the full path to `cipher-toolbox-mcp` in the client's configuration. Find the path with:
+
+{% tabs %}
+{% tab title="macOS and Linux" %}
+```bash
+which cipher-toolbox-mcp
+```
+{% endtab %}
+
+{% tab title="Windows" %}
+```powershell
+where cipher-toolbox-mcp
+```
+{% endtab %}
+{% endtabs %}
+
+Then restart the client.
 
 ## Frequently asked questions
 

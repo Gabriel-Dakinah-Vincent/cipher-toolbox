@@ -32,13 +32,19 @@ For Claude Desktop, edit `claude_desktop_config.json`. Create the file if it doe
 
 The installer puts a `cipher-toolbox-mcp` program next to Python. Find its full path:
 
+{% tabs %}
+{% tab title="macOS and Linux" %}
 ```bash
-# Windows
-where cipher-toolbox-mcp
-
-# macOS and Linux
 which cipher-toolbox-mcp
 ```
+{% endtab %}
+
+{% tab title="Windows" %}
+```powershell
+where cipher-toolbox-mcp
+```
+{% endtab %}
+{% endtabs %}
 
 Then use that path as the `command`:
 
