@@ -44,7 +44,7 @@ E(x) = 25 - x
 $$
 
 {% hint style="info" %}
-**It reads:** “E of x is equal to 25 minus x.”
+**ⓘ It reads:** “E of x is equal to 25 minus x.”
 {% endhint %}
 
 {% tabs %}
@@ -63,11 +63,15 @@ Not sure what a sign means? See the [symbol reference](../../../guides/the-maths
 {% tab title="Formula" %}
 This is a function with no key. The inputs and the outputs are the numbers 0 to 25, and every letter lands on a different letter, so it is a **bijection**.
 
-The function is its own inverse, so the same formula decrypts. It reads “E of E of x is equal to 25 minus the quantity 25 minus x, which is x.”
+The function is its own inverse, so the same formula decrypts:
 
 $$
 E(E(x)) = 25 - (25 - x) = x
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “E of E of x is equal to 25 minus the quantity 25 minus x, which is x.”
+{% endhint %}
 
 It is also a linear function, $$E(x) = -x + 25$$, with slope $$-1$$ and offset $$25$$.
 

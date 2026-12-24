@@ -46,7 +46,7 @@ E(x_i) = (x_i + k_i) \bmod 26
 $$
 
 {% hint style="info" %}
-**It reads:** “E of x sub i is equal to x sub i plus k sub i, modulo 26.”
+**ⓘ It reads:** “E of x sub i is equal to x sub i plus k sub i, modulo 26.”
 {% endhint %}
 
 {% tabs %}
@@ -72,14 +72,18 @@ k_i = key_{i \bmod n}
 $$
 
 {% hint style="info" %}
-**It reads:** “k sub i is equal to the key letter at position i modulo n.”
+**ⓘ It reads:** “k sub i is equal to the key letter at position i modulo n.”
 {% endhint %}
 
-Decryption subtracts the key. It reads “D of y sub i is equal to y sub i minus k sub i, modulo 26.”
+Decryption subtracts the key:
 
 $$
 D(y_i) = (y_i - k_i) \bmod 26
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “D of y sub i is equal to y sub i minus k sub i, modulo 26.”
+{% endhint %}
 
 Each position uses one fixed shift, so every single step is a [Caesar](../substitution/caesar-cipher.md) step and a bijection.
 

@@ -49,9 +49,9 @@ E(x_i) = (x_i + k_i) \bmod 26 \qquad k_i = \begin{cases} w_i & i < m \\ x_{i - m
 $$
 
 {% hint style="info" %}
-**It reads:** “E of x sub i is equal to x sub i plus k sub i, modulo 26.”
+**ⓘ It reads:** “E of x sub i is equal to x sub i plus k sub i, modulo 26.”
 
-**It reads:** “k sub i is equal to the keyword letter w sub i while i is less than m, and after that to the message letter m places back.”
+**ⓘ It reads:** “k sub i is equal to the keyword letter w sub i while i is less than m, and after that to the message letter m places back.”
 {% endhint %}
 
 {% tabs %}
@@ -71,17 +71,25 @@ Not sure what a sign means? See the [symbol reference](../../../guides/the-maths
 {% endtab %}
 
 {% tab title="Formula" %}
-Decryption subtracts the key stream letter. It reads “D of y sub i is equal to y sub i minus k sub i, modulo 26.”
+Decryption subtracts the key stream letter:
 
 $$
 D(y_i) = (y_i - k_i) \bmod 26
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “D of y sub i is equal to y sub i minus k sub i, modulo 26.”
+{% endhint %}
 
 The key stream is built from the letters you have already recovered. While decrypting, $$x_{i - m}$$ is a letter you have just recovered, not a letter of the message you started with:
 
 $$
 k_i = \begin{cases} w_i & i < m \\ x_{i - m} & i \geq m \end{cases}
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “k sub i is equal to w sub i when i is less than m, and to x sub i minus m when i is at least m.”
+{% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
 {% endtab %}

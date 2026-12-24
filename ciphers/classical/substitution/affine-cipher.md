@@ -45,9 +45,9 @@ E(x) = (a x + b) \bmod 26 \qquad D(y) = a^{-1}(y - b) \bmod 26
 $$
 
 {% hint style="info" %}
-**It reads:** “E of x is equal to a times x plus b, modulo 26.”
+**ⓘ It reads:** “E of x is equal to a times x plus b, modulo 26.”
 
-**It reads:** “D of y is equal to the inverse of a, times y minus b, modulo 26.”
+**ⓘ It reads:** “D of y is equal to the inverse of a, times y minus b, modulo 26.”
 {% endhint %}
 
 `a` must have an inverse modulo 26, otherwise two letters would encrypt to the same one. Other values raise `ValueError`.
@@ -79,7 +79,7 @@ y = a x + b \;\Rightarrow\; y - b = a x \;\Rightarrow\; a^{-1}(y - b) = x
 $$
 
 {% hint style="info" %}
-**It reads:** “y is equal to a x plus b, so y minus b is equal to a x, so a inverse times y minus b is equal to x.”
+**ⓘ It reads:** “y is equal to a x plus b, so y minus b is equal to a x, so a inverse times y minus b is equal to x.”
 {% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).

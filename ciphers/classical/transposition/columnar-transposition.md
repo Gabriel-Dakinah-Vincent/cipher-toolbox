@@ -65,9 +65,9 @@ row(i) = \lfloor i / w \rfloor \qquad column(i) = i \bmod w
 $$
 
 {% hint style="info" %}
-**It reads:** “The row of i is equal to i divided by w, rounded down.”
+**ⓘ It reads:** “The row of i is equal to i divided by w, rounded down.”
 
-**It reads:** “The column of i is equal to i modulo w.”
+**ⓘ It reads:** “The column of i is equal to i modulo w.”
 {% endhint %}
 
 {% tabs %}
@@ -94,7 +94,7 @@ r = n / w
 $$
 
 {% hint style="info" %}
-**It reads:** “r is equal to n divided by w.”
+**ⓘ It reads:** “r is equal to n divided by w.”
 {% endhint %}
 
 Then fill the columns in the alphabetical order of the keyword's letters, $$r$$ characters for each, and read the grid row by row. This is the inverse permutation.

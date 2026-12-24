@@ -52,11 +52,11 @@ P = 2(rails - 1) \qquad t = i \bmod P \qquad rail(i) = \min(t,\ P - t)
 $$
 
 {% hint style="info" %}
-**It reads:** “P is equal to two times rails minus one.”
+**ⓘ It reads:** “P is equal to two times rails minus one.”
 
-**It reads:** “t is equal to i modulo P.”
+**ⓘ It reads:** “t is equal to i modulo P.”
 
-**It reads:** “The rail of i is equal to the smaller of t and P minus t.”
+**ⓘ It reads:** “The rail of i is equal to the smaller of t and P minus t.”
 {% endhint %}
 
 {% tabs %}

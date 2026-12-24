@@ -46,7 +46,7 @@ E(x) = (x + shift) \bmod 26
 $$
 
 {% hint style="info" %}
-**It reads:** “E of x is equal to x plus shift, modulo 26.”
+**ⓘ It reads:** “E of x is equal to x plus shift, modulo 26.”
 {% endhint %}
 
 {% tabs %}
@@ -70,11 +70,15 @@ This is a function. Once you have chosen `shift`, every input letter gives exact
 
 Both the inputs and the outputs are the numbers 0 to 25, and every letter lands on a different letter. Such a function is a **bijection**, which is why it can be undone.
 
-Decryption is the inverse function, which moves the same number of places back. It reads “D of y is equal to y minus shift, modulo 26.”
+Decryption is the inverse function, which moves the same number of places back:
 
 $$
 D(y) = (y - shift) \bmod 26
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “D of y is equal to y minus shift, modulo 26.”
+{% endhint %}
 
 New to functions? Read [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
 {% endtab %}

@@ -80,9 +80,9 @@ C_i = E_K(P_i \oplus C_{i-1}) \qquad C_0 = IV
 $$
 
 {% hint style="info" %}
-**It reads:** “C sub i is equal to E, using the key K, of P sub i XOR C sub i minus 1.”
+**ⓘ It reads:** “C sub i is equal to E, using the key K, of P sub i XOR C sub i minus 1.”
 
-**It reads:** “C sub 0 is equal to the IV.”
+**ⓘ It reads:** “C sub 0 is equal to the IV.”
 {% endhint %}
 
 {% tabs %}
@@ -111,7 +111,7 @@ P_i = D_K(C_i) \oplus C_{i-1} \qquad C_0 = IV
 $$
 
 {% hint style="info" %}
-**It reads:** “P sub i is equal to D, using the key K, of C sub i XOR C sub i minus 1.”
+**ⓘ It reads:** “P sub i is equal to D, using the key K, of C sub i XOR C sub i minus 1.”
 {% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
@@ -133,6 +133,10 @@ Each statement is true or false, and has the form "If ..., then ...".
 $$
 n = 16 - (11 \bmod 16) = 5
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “n is equal to 16 minus the quantity 11 modulo 16, which is 5.”
+{% endhint %}
 
 | Part | Bytes |
 | --- | --- |

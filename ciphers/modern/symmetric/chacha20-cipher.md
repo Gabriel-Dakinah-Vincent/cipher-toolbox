@@ -80,7 +80,7 @@ C = P \oplus S(K, N) \qquad P = C \oplus S(K, N)
 $$
 
 {% hint style="info" %}
-**It reads:** “C is equal to P XOR S of K and N.”
+**ⓘ It reads:** “C is equal to P XOR S of K and N.”
 {% endhint %}
 
 {% tabs %}
@@ -108,7 +108,7 @@ C \oplus S(K, N) = (P \oplus S(K, N)) \oplus S(K, N) = P
 $$
 
 {% hint style="info" %}
-**It reads:** “C XOR S of K and N is equal to P XOR S of K and N, XOR S of K and N again, which is P.”
+**ⓘ It reads:** “C XOR S of K and N is equal to P XOR S of K and N, XOR S of K and N again, which is P.”
 {% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).

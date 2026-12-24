@@ -44,7 +44,7 @@ E(x_i) = (k_i - x_i) \bmod 26
 $$
 
 {% hint style="info" %}
-**It reads:** “E of x sub i is equal to k sub i minus x sub i, modulo 26.”
+**ⓘ It reads:** “E of x sub i is equal to k sub i minus x sub i, modulo 26.”
 {% endhint %}
 
 The same operation decrypts, so `encrypt` and `decrypt` give the same result.
@@ -64,11 +64,15 @@ Not sure what a sign means? See the [symbol reference](../../../guides/the-maths
 {% endtab %}
 
 {% tab title="Formula" %}
-Here the letter is subtracted from the key, where Vigenère adds the key to the letter. Subtracting from the key twice returns the letter you started with. It reads “k sub i minus the quantity k sub i minus x sub i is equal to x sub i.”
+Here the letter is subtracted from the key, where Vigenère adds the key to the letter. Subtracting from the key twice returns the letter you started with:
 
 $$
 k_i - (k_i - x_i) = x_i
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “k sub i minus the quantity k sub i minus x sub i is equal to x sub i.”
+{% endhint %}
 
 A function that undoes itself is its own inverse. The same formula therefore encrypts and decrypts.
 

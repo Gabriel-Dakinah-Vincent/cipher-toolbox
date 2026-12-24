@@ -84,9 +84,9 @@ c = m^e \bmod n \qquad m = c^d \bmod n
 $$
 
 {% hint style="info" %}
-**It reads:** “c is equal to m to the power e, modulo n.”
+**ⓘ It reads:** “c is equal to m to the power e, modulo n.”
 
-**It reads:** “m is equal to c to the power d, modulo n.”
+**ⓘ It reads:** “m is equal to c to the power d, modulo n.”
 {% endhint %}
 
 {% tabs %}
@@ -115,7 +115,7 @@ e \cdot d \bmod \varphi(n) = 1 \quad \Rightarrow \quad (m^e)^d \bmod n = m
 $$
 
 {% hint style="info" %}
-**It reads:** “If e times d, modulo phi of n, is equal to 1, then m to the power e, to the power d, modulo n, is equal to m.”
+**ⓘ It reads:** “If e times d, modulo phi of n, is equal to 1, then m to the power e, to the power d, modulo n, is equal to m.”
 {% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).

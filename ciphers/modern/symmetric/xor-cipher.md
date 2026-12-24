@@ -44,7 +44,7 @@ c_i = p_i \oplus k_{i \bmod n}
 $$
 
 {% hint style="info" %}
-**It reads:** “c sub i is equal to p sub i XOR k sub i modulo n.”
+**ⓘ It reads:** “c sub i is equal to p sub i XOR k sub i modulo n.”
 {% endhint %}
 
 The output is **hexadecimal**. Applying the same key again reverses it.
@@ -80,7 +80,7 @@ $$
 $$
 
 {% hint style="info" %}
-**It reads:** “p XOR k, XOR k again, is equal to p.”
+**ⓘ It reads:** “p XOR k, XOR k again, is equal to p.”
 {% endhint %}
 
 Here is why, one step at a time:
@@ -88,6 +88,10 @@ Here is why, one step at a time:
 $$
 (p \oplus k) \oplus k = p \oplus (k \oplus k) = p \oplus 0 = p
 $$
+
+{% hint style="info" %}
+**ⓘ It reads:** “p XOR k, XOR k, is equal to p XOR the quantity k XOR k, which is p XOR 0, which is p.”
+{% endhint %}
 
 1. The brackets can be moved, because XOR is associative.
 2. A bit XOR itself is 0, because the two bits never differ.
