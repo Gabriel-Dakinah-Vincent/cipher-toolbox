@@ -92,19 +92,6 @@ pytest tests/ --cov=cipher_tool
 ```
 {% endcode %}
 
-### Checking the docs
-
-The GitBook-published documentation lives on the `docs/gitbook` branch, separate from `main`. If you're changing a page there, run its checker from the branch root before opening a pull request:
-
-{% code title="Check the docs" %}
-```bash
-git checkout docs/gitbook
-python check_docs.py .
-```
-{% endcode %}
-
-It validates frontmatter, `SUMMARY.md` consistency, internal links and anchors, GitBook block balance (hint, tabs, stepper, content-ref), JSON blocks, and table formatting.
-
 ## How to contribute
 
 ### Reporting bugs
