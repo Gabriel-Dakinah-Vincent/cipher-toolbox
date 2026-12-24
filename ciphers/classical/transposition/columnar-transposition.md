@@ -71,16 +71,42 @@ $$
 {% endhint %}
 
 {% tabs %}
-{% tab title="Formula" %}
-| Symbol | Meaning |
-| --- | --- |
-| $$i$$ | Position of the character, starting at 0 |
-| $$w$$ | Width of the grid: the length of the keyword |
-| $$\lfloor \ \rfloor$$ | Round down to a whole number |
+{% tab title="Notation" %}
+A *variable* changes from letter to letter. A *constant* stays fixed once you have chosen the key.
 
+| Symbol | Kind | Meaning |
+| --- | --- | --- |
+| $$i$$ | Variable | Position of the character, starting at 0 |
+| $$w$$ | Constant | Width of the grid: the length of the keyword |
+| $$n$$ | Variable | Length of the text in characters |
+| $$\lfloor \ \rfloor$$ | Constant | Round down to a whole number |
+{% endtab %}
+
+{% tab title="Formula" %}
 The cipher is a **permutation**: every character is kept and only its place changes.
 
+To decrypt, first find the number of rows from the length $$n$$ of the ciphertext:
+
+$$
+r = n / w
+$$
+
+{% hint style="info" %}
+**It reads:** “r is equal to n divided by w.”
+{% endhint %}
+
+Then fill the columns in the alphabetical order of the keyword's letters, $$r$$ characters for each, and read the grid row by row. This is the inverse permutation.
+
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Statement" %}
+Each statement is true or false, and has the form "If ..., then ...".
+
+* **If** two key letters are the same, **then** the one further left comes first. The key `BOOK` reads the columns in the order 1st, 4th, 2nd, 3rd.
+* **If** the keyword has $$k$$ different letters, **then** its columns can be ordered in $$k!$$ ways. The key `KEY` has $$3! = 6$$ orders.
+* **If** you use the default `pad=True`, **then** spaces are removed and `X` fills the last row. Decryption does not bring the spaces back, and it strips trailing `X`s, including real ones.
+* **If** you use `pad=False`, **then** the text comes back exactly, spaces included.
 {% endtab %}
 
 {% tab title="Solution" %}
@@ -104,6 +130,25 @@ Read the columns in the alphabetical order of the key letters:
 | 3 | Y | `LWLX` |
 
 The result is `EORXHLODLWLX`.
+
+**Decrypt `EORXHLODLWLX` with the key `KEY`.** The ciphertext has 12 characters and $$w = 3$$, so $$r = 12 / 3 = 4$$ rows. Each column takes 4 characters, in the key order E, K, Y:
+
+| Order | Column | Takes | Characters |
+| --- | --- | --- | --- |
+| 1 | E | the first 4 | `EORX` |
+| 2 | K | the next 4 | `HLOD` |
+| 3 | Y | the last 4 | `LWLX` |
+
+The grid, with the columns back in key order K, E, Y:
+
+| K | E | Y |
+| --- | --- | --- |
+| H | E | L |
+| L | O | W |
+| O | R | L |
+| D | X | X |
+
+Reading the rows gives `HELLOWORLDXX`. Stripping the padding gives `HELLOWORLD`. The space was removed when encrypting, so it does not come back. With `pad=False` it would.
 {% endtab %}
 {% endtabs %}
 

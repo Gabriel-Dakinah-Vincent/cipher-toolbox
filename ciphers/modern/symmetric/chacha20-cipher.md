@@ -84,21 +84,44 @@ $$
 {% endhint %}
 
 {% tabs %}
-{% tab title="Formula" %}
-| Symbol | Meaning |
-| --- | --- |
-| $$P$$, $$C$$ | Message and ciphertext |
-| $$K$$ | Key, 256 bits |
-| $$N$$ | Random value, new for every message |
-| $$S(K, N)$$ | Key stream, made by 20 rounds of adding, rotating and XOR-ing 32-bit words |
+{% tab title="Notation" %}
+A *variable* changes from letter to letter. A *constant* stays fixed once you have chosen the key. An *operator* combines two values.
 
+| Symbol | Kind | Meaning |
+| --- | --- | --- |
+| $$P$$, $$C$$ | Variable | Message and ciphertext |
+| $$K$$ | Constant | Key, 256 bits |
+| $$N$$ | Constant | Random value, new for every message |
+| $$S(K, N)$$ | Function | Key stream, made by 20 rounds of adding, rotating and XOR-ing 32-bit words |
+| $$\oplus$$ | Operator | XOR: a result bit is 1 when the two bits differ |
+{% endtab %}
+
+{% tab title="Formula" %}
 This is the default format. Authenticated mode adds a Poly1305 tag that detects tampering.
+
+XOR undoes itself, so one formula both encrypts and decrypts:
+
+$$
+C \oplus S(K, N) = (P \oplus S(K, N)) \oplus S(K, N) = P
+$$
+
+{% hint style="info" %}
+**It reads:** “C XOR S of K and N is equal to P XOR S of K and N, XOR S of K and N again, which is P.”
+{% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
 {% endtab %}
 
-{% tab title="Solution" %}
-The key stream is not practical to work by hand, but you can work out the size of the output.
+{% tab title="Statement" %}
+Each statement is true or false, and has the form "If ..., then ...".
+
+* **If** you encrypt the same message twice with the same password, **then** the two outputs differ, because every message gets a new random value $$N$$. Both decrypt to the original.
+* **If** two messages were encrypted with the same $$K$$ and $$N$$, **then** $$C_1 \oplus C_2 = P_1 \oplus P_2$$, because the key stream cancels out. That would leak information about the messages, which is why $$N$$ must be new every time.
+* **If** a byte of an authenticated ciphertext is changed, **then** decryption fails with an error instead of returning wrong text.
+{% endtab %}
+{% endtabs %}
+
+**Output size.** The key stream is not practical to work by hand, but you can work out the size of the output.
 
 **Encrypt `Hello World`** (11 bytes). A stream cipher needs no padding:
 
@@ -109,5 +132,3 @@ The key stream is not practical to work by hand, but you can work out the size o
 | **Total** | **27** |
 
 In base64, 27 bytes become 36 characters.
-{% endtab %}
-{% endtabs %}

@@ -86,21 +86,45 @@ $$
 {% endhint %}
 
 {% tabs %}
-{% tab title="Formula" %}
-| Symbol | Meaning |
-| --- | --- |
-| $$P_i$$ | Message block number $$i$$, 16 bytes |
-| $$C_i$$ | Ciphertext block number $$i$$ |
-| $$E_K$$ | AES with key $$K$$: 14 rounds of substituting, moving and mixing bytes |
-| $$IV$$ | Random starting block, new for every message |
+{% tab title="Notation" %}
+A *variable* changes from letter to letter. A *constant* stays fixed once you have chosen the key. An *operator* combines two values.
 
+| Symbol | Kind | Meaning |
+| --- | --- | --- |
+| $$P_i$$ | Variable | Message block number $$i$$, 16 bytes |
+| $$C_i$$ | Variable | Ciphertext block number $$i$$ |
+| $$K$$ | Constant | The key, 32 bytes |
+| $$E_K$$, $$D_K$$ | Function | AES with key $$K$$ and its inverse. $$E_K$$ is 14 rounds of substituting, moving and mixing bytes |
+| $$IV$$ | Constant | Random starting block, new for every message |
+| $$\oplus$$ | Operator | XOR: a result bit is 1 when the two bits differ |
+{% endtab %}
+
+{% tab title="Formula" %}
 This is the default CBC format. Authenticated mode uses AES-GCM, which works differently and also checks for tampering.
+
+For each key, $$E_K$$ is a **bijection** on 16-byte blocks, so it has an inverse $$D_K$$. Decrypting reverses the chaining:
+
+$$
+P_i = D_K(C_i) \oplus C_{i-1} \qquad C_0 = IV
+$$
+
+{% hint style="info" %}
+**It reads:** “P sub i is equal to D, using the key K, of C sub i XOR C sub i minus 1.”
+{% endhint %}
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
 {% endtab %}
 
-{% tab title="Solution" %}
-AES is not practical to work by hand, but you can work out the size of its output.
+{% tab title="Statement" %}
+Each statement is true or false, and has the form "If ..., then ...".
+
+* **If** you encrypt the same message twice with the same password, **then** the two outputs differ, because every message gets a new random $$IV$$. Both decrypt to the original.
+* **If** the password is longer than 32 bytes, **then** only the first 32 bytes count in the default format.
+* **If** a byte of an authenticated ciphertext is changed, **then** decryption fails with an error instead of returning wrong text.
+{% endtab %}
+{% endtabs %}
+
+**Output size.** AES is not practical to work by hand, but you can work out the size of its output.
 
 **Encrypt `Hello World`** (11 bytes). PKCS7 padding adds $$n$$ bytes, each with the value $$n$$:
 
@@ -116,5 +140,3 @@ $$
 | **Total** | **32** |
 
 In base64, 32 bytes become 44 characters.
-{% endtab %}
-{% endtabs %}

@@ -60,15 +60,36 @@ $$
 {% endhint %}
 
 {% tabs %}
+{% tab title="Notation" %}
+A *variable* changes from letter to letter. A *constant* stays fixed once you have chosen the key.
+
+| Symbol | Kind | Meaning |
+| --- | --- | --- |
+| $$i$$ | Variable | Position of the character, starting at 0 |
+| $$rails$$ | Constant | Number of rails. It must be at least 2 |
+| $$P$$ | Constant | Period: how many steps one full zigzag takes |
+| $$t$$ | Variable | Where position $$i$$ falls inside the zigzag |
+| $$rail(i)$$ | Function | The row the character goes on, starting at 0 |
+{% endtab %}
+
 {% tab title="Formula" %}
-| Symbol | Meaning |
-| --- | --- |
-| $$i$$ | Position of the character, starting at 0 |
-| $$P$$ | Period: how many steps one full zigzag takes |
-| $$t$$ | Where position $$i$$ falls inside the zigzag |
-| $$rail(i)$$ | The row the character goes on, starting at 0 |
+The cipher is a **permutation**: every character is kept and only its place changes. Encrypting reads the characters rail by rail instead of position by position.
+
+To decrypt, use the same formula to find which rail each position belongs to. Then:
+
+1. Count how many positions fall on each rail.
+2. Cut the ciphertext into pieces of those sizes, one piece per rail.
+3. Put each piece back into its positions, in order. This is the inverse permutation.
 
 More on the ideas used here: [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Statement" %}
+Each statement is true or false, and has the form "If ..., then ...".
+
+* **If** $$rails < 2$$, **then** the library raises `ValueError`, because there is no zigzag.
+* **If** a text has $$n$$ characters, **then** every position is used exactly once, so the cipher only rearranges the characters and decrypting restores them.
+* **If** you know the number of rails, **then** you can rebuild the zigzag and decrypt. The number of rails is the whole key.
 {% endtab %}
 
 {% tab title="Solution" %}
@@ -97,6 +118,22 @@ Read each rail from left to right:
 | 2 | `LWD` |
 
 Joined together, the result is `HOREL OLLWD`.
+
+**Decrypt `HOREL OLLWD` with 3 rails.** The rail formula puts positions 0, 4 and 8 on rail 0, positions 1, 3, 5, 7 and 9 on rail 1, and positions 2, 6 and 10 on rail 2. So the ciphertext is cut into pieces of 3, 5 and 3 characters:
+
+| Rail | Positions | Piece of the ciphertext |
+| --- | --- | --- |
+| 0 | 0, 4, 8 | `HOR` |
+| 1 | 1, 3, 5, 7, 9 | `EL OL` |
+| 2 | 2, 6, 10 | `LWD` |
+
+Put each character back at its position:
+
+| Position | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Character | H | E | L | L | O | space | W | O | R | L | D |
+
+Reading the positions in order gives `HELLO WORLD`.
 {% endtab %}
 {% endtabs %}
 

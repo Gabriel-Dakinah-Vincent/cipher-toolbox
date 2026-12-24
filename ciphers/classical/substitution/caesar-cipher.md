@@ -50,15 +50,23 @@ $$
 {% endhint %}
 
 {% tabs %}
+{% tab title="Notation" %}
+A *variable* changes from letter to letter. A *constant* stays fixed once you have chosen the key.
+
+| Symbol | Kind | Meaning |
+| --- | --- | --- |
+| $$x$$ | Variable | Input: the letter's number, from A = 0 to Z = 25 |
+| $$y$$ | Variable | The number of an encrypted letter, which is the input of decryption |
+| $$shift$$ | Constant | How many places to move. Any whole number works and is reduced modulo 26, so a shift of 29 acts like 3 |
+| $$\bmod 26$$ | Constant | The remainder after dividing by 26, which wraps Z back to A |
+| $$E(x)$$ | Function | Output: the number of the encrypted letter |
+| $$D(y)$$ | Function | Output: the number of the decrypted letter |
+{% endtab %}
+
 {% tab title="Formula" %}
 This is a function. Once you have chosen `shift`, every input letter gives exactly one output letter.
 
-| Symbol | Meaning |
-| --- | --- |
-| $$x$$ | Input: the letter's number, from A = 0 to Z = 25 |
-| $$shift$$ | How many places to move |
-| $$\bmod 26$$ | The remainder after dividing by 26, which wraps Z back to A |
-| $$E(x)$$ | Output: the number of the encrypted letter |
+Both the inputs and the outputs are the numbers 0 to 25, and every letter lands on a different letter. Such a function is a **bijection**, which is why it can be undone.
 
 Decryption is the inverse function, which moves the same number of places back. It reads “D of y is equal to y minus shift, modulo 26.”
 
@@ -67,6 +75,14 @@ D(y) = (y - shift) \bmod 26
 $$
 
 New to functions? Read [The maths behind ciphers](../../../guides/the-maths-behind-ciphers.md).
+{% endtab %}
+
+{% tab title="Statement" %}
+Each statement is true or false, and has the form "If ..., then ...".
+
+* **If** you decrypt with the same shift you encrypted with, **then** you get the original letter back: $$D(E(x)) = x$$.
+* **If** two shifts differ by a multiple of 26, **then** they give the same cipher. A shift of 29 acts like 3, and a shift of 0 or 26 leaves the text unchanged.
+* **If** a character is not one of the 52 English letters, **then** it passes through unchanged. This keeps spaces, digits and punctuation.
 {% endtab %}
 
 {% tab title="Solution" %}
@@ -84,7 +100,19 @@ The result is `KHOOR`.
 
 **Wrapping past Z:** Z is 25, and $$(25 + 3) \bmod 26 = 2$$, which is C.
 
-**Decrypting:** K is 10, and $$(10 - 3) \bmod 26 = 7$$, which is H. C is 2, and $$(2 - 3) \bmod 26 = 25$$, which is Z.
+**Decrypt `KHOOR` with a shift of 3**
+
+| Letter | $$y$$ | $$y - 3$$ | $$(y - 3) \bmod 26$$ | Result |
+| --- | --- | --- | --- | --- |
+| K | 10 | 7 | 7 | H |
+| H | 7 | 4 | 4 | E |
+| O | 14 | 11 | 11 | L |
+| O | 14 | 11 | 11 | L |
+| R | 17 | 14 | 14 | O |
+
+The result is `HELLO`, the message you started with.
+
+**Wrapping before A:** C is 2, and $$(2 - 3) \bmod 26 = 25$$, which is Z.
 {% endtab %}
 {% endtabs %}
 
