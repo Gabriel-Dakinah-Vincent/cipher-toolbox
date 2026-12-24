@@ -22,10 +22,42 @@ cipher-toolbox-mcp --help
 {% step %}
 ### Add it to your client
 
-For Claude Desktop, edit `claude_desktop_config.json`:
+For Claude Desktop, edit `claude_desktop_config.json`. Create the file if it does not exist.
 
 * **macOS:** `~/Library/Application Support/Claude/`
 * **Windows:** `%APPDATA%\Claude\`
+* **Linux:** `~/.config/Claude/`
+
+#### Option A: use the `cipher-toolbox-mcp` executable (recommended)
+
+The installer puts a `cipher-toolbox-mcp` program next to Python. Find its full path:
+
+```bash
+# Windows
+where cipher-toolbox-mcp
+
+# macOS and Linux
+which cipher-toolbox-mcp
+```
+
+Then use that path as the `command`:
+
+{% code title="claude_desktop_config.json" %}
+```json
+{
+  "mcpServers": {
+    "cipher-toolbox": {
+      "command": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\cipher-toolbox-mcp.exe",
+      "args": ["--transport", "stdio"]
+    }
+  }
+}
+```
+{% endcode %}
+
+Replace the `command` value with the output of `where` or `which`. On macOS and Linux it looks like `/path/to/cipher-toolbox-mcp`.
+
+If your client can already find the program on its `PATH`, the name alone is enough:
 
 {% code title="claude_desktop_config.json" %}
 ```json
@@ -39,17 +71,56 @@ For Claude Desktop, edit `claude_desktop_config.json`:
 }
 ```
 {% endcode %}
+
+#### Option B: use Python directly
+
+If Option A does not work, point the client at your Python interpreter instead:
+
+{% code title="claude_desktop_config.json" %}
+```json
+{
+  "mcpServers": {
+    "cipher-toolbox": {
+      "command": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "args": ["-m", "cipher_tool.mcp_server.server", "--transport", "stdio"]
+    }
+  }
+}
+```
+{% endcode %}
+
+{% hint style="warning" %}
+Install `cipher-toolbox[mcp]` in the same Python environment that this `command` points to.
+{% endhint %}
+
+#### If you already have other servers
+
+Add `"cipher-toolbox"` inside your existing `mcpServers` object. Do not overwrite the others:
+
+```json
+{
+  "mcpServers": {
+    "some-other-server": { "...": "..." },
+    "cipher-toolbox": {
+      "command": "/path/to/cipher-toolbox-mcp",
+      "args": ["--transport", "stdio"]
+    }
+  }
+}
+```
 {% endstep %}
 
 {% step %}
 ### Restart and try it
 
-Restart the client, then ask: *"Encrypt HELLO with a Caesar shift of 3."*
+Quit the client completely and open it again, because it reads the configuration only at start-up. Closing the window is not enough. On macOS use **Claude → Quit Claude**.
+
+Then ask: *"Encrypt HELLO with a Caesar shift of 3."* If you get `KHOOR`, it works. Your client also lists the Cipher Toolbox tools in its tools menu.
 {% endstep %}
 {% endstepper %}
 
 {% hint style="info" %}
-If the client cannot find the command, use its full path. You get it with `which cipher-toolbox-mcp`, or `where cipher-toolbox-mcp` on Windows.
+If the client cannot find the command, use its full path, as in Option A.
 {% endhint %}
 
 From 0.1.10 you can also run the server without installing it: `uvx --with fastmcp cipher-toolbox`
